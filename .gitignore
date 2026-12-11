@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+distilbert_imdb/
+distilbert_imdb.zip
