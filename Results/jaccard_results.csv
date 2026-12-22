@@ -1,0 +1,81 @@
+model,review_id,k,jaccard,shared
+Logistic Regression,897,5,0.25,"love, wonderful"
+Logistic Regression,897,10,0.25,"disappointing, love, meets, wonderful"
+Logistic Regression,899,5,0.25,"worse, worst"
+Logistic Regression,899,10,0.5384615384615384,"bad, horrible, spanky, still, though, worse, worst"
+Logistic Regression,2234,5,0.42857142857142855,"poor, stupid, wasted"
+Logistic Regression,2234,10,0.6666666666666666,"buy, dvd, joke, off, poor, stupid, sucks, wasted"
+Logistic Regression,2327,5,1.0,"best, looks, off, oh, the"
+Logistic Regression,2327,10,0.6666666666666666,"and, best, bored, crappy, looks, off, oh, the"
+Logistic Regression,3489,5,0.6666666666666666,"good, minutes, recommended, very"
+Logistic Regression,3489,10,0.9,"acting, and, bored, good, minutes, music, recommended, very, you"
+Logistic Regression,3655,5,1.0,"and, excellent, great, perfect, wonderful"
+Logistic Regression,3655,10,0.6666666666666666,"also, and, even, excellent, fun, great, perfect, wonderful"
+Logistic Regression,3833,5,0.6666666666666666,"awful, minutes, perfect, terrible"
+Logistic Regression,3833,10,0.5384615384615384,"awful, instead, minutes, perfect, rubbish, terrible, unless"
+Logistic Regression,4455,5,0.6666666666666666,"best, fun, great, perfect"
+Logistic Regression,4455,10,0.6666666666666666,"and, best, fun, gem, great, perfect, the, well"
+Logistic Regression,5029,5,0.42857142857142855,"fulci, gore, highly"
+Logistic Regression,5029,10,0.46153846153846156,"and, especially, fulci, gore, highly, recommended"
+Logistic Regression,5038,5,0.6666666666666666,"and, gem, great, idea"
+Logistic Regression,5038,10,0.3333333333333333,"and, gem, great, idea, why"
+Logistic Regression,5508,5,0.6666666666666666,"enjoy, fun, it, love"
+Logistic Regression,5508,10,0.6666666666666666,"bored, doesn, enjoy, fun, it, love, stupid, you"
+Logistic Regression,5614,5,0.6666666666666666,"and, love, saving, very"
+Logistic Regression,5614,10,0.6666666666666666,"and, fake, funny, good, love, saving, story, very"
+Logistic Regression,5990,5,0.6666666666666666,"and, horrible, instead, no"
+Logistic Regression,5990,10,0.8181818181818182,"also, and, except, horrible, instead, it, no, see, silly"
+Logistic Regression,6493,5,0.1111111111111111,lame
+Logistic Regression,6493,10,0.42857142857142855,"completely, garbage, is, just, lame, still"
+Logistic Regression,6895,5,0.42857142857142855,"bad, best, today"
+Logistic Regression,6895,10,0.42857142857142855,"bad, best, bible, good, is, today"
+Logistic Regression,7586,5,0.6666666666666666,"and, horrible, it, you"
+Logistic Regression,7586,10,0.5384615384615384,"and, great, horrible, it, love, still, you"
+Logistic Regression,7731,5,0.42857142857142855,"best, different, war"
+Logistic Regression,7731,10,0.5,"and, best, brilliant, different, his, war"
+Logistic Regression,7795,5,0.42857142857142855,"and, half, no"
+Logistic Regression,7795,10,0.5384615384615384,"and, half, have, hour, interesting, no, nothing"
+Logistic Regression,7807,5,0.25,"bad, waste"
+Logistic Regression,7807,10,0.6666666666666666,"bad, it, love, not, sorry, think, today, waste"
+Logistic Regression,9133,5,0.25,"boring, great"
+Logistic Regression,9133,10,0.5384615384615384,"and, boring, great, greatest, just, the, would"
+DistilBERT,897,5,0.25,"disappointing, film"
+DistilBERT,897,10,0.1875,"disappointing, film, the"
+DistilBERT,899,5,0.0,
+DistilBERT,899,10,0.05555555555555555,worst
+DistilBERT,2234,5,0.25,"poor, stupid"
+DistilBERT,2234,10,0.2857142857142857,"joke, never, poor, stupid"
+DistilBERT,2327,5,0.0,
+DistilBERT,2327,10,0.058823529411764705,this
+DistilBERT,3489,5,0.1111111111111111,very
+DistilBERT,3489,10,0.13333333333333333,"satisfying, very"
+DistilBERT,3655,5,0.1111111111111111,perfect
+DistilBERT,3655,10,0.058823529411764705,perfect
+DistilBERT,3833,5,0.42857142857142855,"apparently, awful, terrible"
+DistilBERT,3833,10,0.1875,"apparently, awful, terrible"
+DistilBERT,4455,5,0.1111111111111111,perfect
+DistilBERT,4455,10,0.05555555555555555,perfect
+DistilBERT,5029,5,0.1111111111111111,is
+DistilBERT,5029,10,0.11764705882352941,"is, of"
+DistilBERT,5038,5,0.42857142857142855,"and, gem, very"
+DistilBERT,5038,10,0.3076923076923077,"and, gem, plenty, very"
+DistilBERT,5508,5,0.1111111111111111,fun
+DistilBERT,5508,10,0.2857142857142857,"enjoy, fun, it, this"
+DistilBERT,5614,5,1.0,"and, bizarre, funny, lovely, very"
+DistilBERT,5614,10,0.38461538461538464,"and, bizarre, funny, lovely, very"
+DistilBERT,5990,5,0.42857142857142855,"cartoon, horrible, this"
+DistilBERT,5990,10,0.1875,"cartoon, horrible, this"
+DistilBERT,6493,5,0.42857142857142855,"garbage, lame, value"
+DistilBERT,6493,10,0.2857142857142857,"garbage, lame, this, value"
+DistilBERT,6895,5,0.42857142857142855,"a, good, pretty"
+DistilBERT,6895,10,0.21428571428571427,"a, good, pretty"
+DistilBERT,7586,5,0.25,"great, love"
+DistilBERT,7586,10,0.2857142857142857,"great, horrible, love, this"
+DistilBERT,7731,5,0.1111111111111111,brilliant
+DistilBERT,7731,10,0.125,"brilliant, is"
+DistilBERT,7795,5,0.1111111111111111,startling
+DistilBERT,7795,10,0.1111111111111111,"no, startling"
+DistilBERT,7807,5,0.42857142857142855,"bad, dialogue, not"
+DistilBERT,7807,10,0.25,"bad, dialogue, not, waste"
+DistilBERT,9133,5,0.25,"boring, greatest"
+DistilBERT,9133,10,0.6363636363636364,"boring, greatest, is, not, or, so, this"
