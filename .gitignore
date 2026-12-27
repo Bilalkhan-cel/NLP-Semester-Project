@@ -225,3 +225,12 @@ __marimo__/
 
 distilbert_imdb/
 distilbert_imdb.zip
+
+# Online copy, made by build_site.py and kept on the gh-pages branch
+site/
+
+# Local tools and notes
+.impeccable/
+.claude/
+graphify-out/
+PRODUCT.md

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every word has a weight: explaining movie review predictions</title>
+<meta name="description" content="Two models judge 50,000 movie reviews and show which words decided each answer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc42e'/%3E%3Cpath d='M12 11a4 4 0 0 1 8 0M8 11h16l3 15H5z' fill='%231b1740' stroke='%231b1740' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/fonts.css">
+<link rel="stylesheet" href="static/scale.css">
+<script type="module" src="static/scale.js"></script>
+</head>
+{% set lr = d.metrics[LOGREG] %}{% set bt = d.metrics[BERT] %}
+{% macro mistakes(m) %}{{ (m.confusion[1] + m.confusion[2]) }}{% endmacro %}
+<body>
+<header class="top">
+  <nav aria-label="Sections">
+    <a href="#why">Why</a><a href="#clean">Cleaning</a><a href="#words">TF-IDF</a><a href="#logreg">Logistic Regression</a><a href="#bert">DistilBERT</a><a href="#compare">Comparison</a><a href="#reasons">LIME and SHAP</a><a href="#proof">Test</a><a href="#try" class="go">Weigh a review</a><i class="marker" aria-hidden="true"></i>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Every word has a weight.</h1>
+  <p class="lead">We built two models that read a movie review and decide if it is positive or negative. Then we made them show which words tipped the scale.</p>
+  <div class="scale" id="hero-scale"></div>
+  <p class="sentence" id="hero-words" aria-label="Sample review. Press a word to take it off the scale."></p>
+  <p class="hint"><span id="hero-hint">Press a word to take its weight off the scale.</span> <button type="button" id="hero-reset" hidden>Put every word back</button></p>
+</section>
+
+<section class="why night" id="why">
+  <div class="why-text">
+    <h2>Why it matters</h2>
+    <p class="claim">An answer without a reason is hard to trust.</p>
+    <p>Most sentiment models only give you the answer. You cannot see if the model read the review well or just got lucky.</p>
+    <p>Our project opens the model up. Every prediction comes with its reasons, from two separate methods. Then we test if those reasons are true.</p>
+  </div>
+  <div class="versus" aria-label="The same prediction, without and with reasons">
+    <figure>
+      <figcaption>What most models tell you</figcaption>
+      <p class="bare">Negative</p>
+    </figure>
+    <figure>
+      <figcaption>What ours tells you</figcaption>
+      <p class="marked" id="why-marked">{{ d.sample.text }}</p>
+    </figure>
+  </div>
+  <dl class="receipt">
+    <div><dt>Movie reviews from IMDB</dt><dd>{{ d.dataset.total | count }}</dd></div>
+    <div><dt>Used for learning</dt><dd>{{ d.dataset.train | count }}</dd></div>
+    <div><dt>Kept aside for testing</dt><dd>{{ d.dataset.test | count }}</dd></div>
+    <div><dt>Models: one simple, one deep</dt><dd>2</dd></div>
+    <div><dt>Ways to explain a prediction</dt><dd>2</dd></div>
+    <div class="sum"><dt>Best accuracy</dt><dd>{{ bt.accuracy | percent(2) }}</dd></div>
+  </dl>
+</section>
+
+<section class="clean" id="clean">
+  <h2>Text cleaning</h2>
+  <p class="claim">First, wash the text.</p>
+  <p>Real reviews are messy. Before the simple model reads them, we remove everything that is not a word. Half the reviews are positive and half are negative, so guessing gives only 50%.</p>
+  <div class="steps" role="group" aria-label="Cleaning steps" id="clean-steps"></div>
+  <p class="washed" id="clean-text">{{ d.cleaning[0].text }}</p>
+  <button type="button" class="again" id="clean-again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><span>Play again</span></button>
+</section>
+
+<section class="words sky" id="words">
+  <h2>TF-IDF</h2>
+  <p class="claim">Rare words weigh more.</p>
+  <p>A computer needs numbers, not words. TF-IDF gives a word a high number when it appears in this review but in few others. “The” is in almost every review, so it says nothing. “Cardboard” is rare, so it stands out.</p>
+  <div class="formula" id="formula">
+    <div><b>TF</b><span>How often the word is in this review</span></div>
+    <svg viewBox="0 0 24 24" role="img" aria-label="times"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    <div><b>IDF</b><span>How rare the word is in all reviews</span></div>
+    <svg viewBox="0 0 24 24" role="img" aria-label="equals"><path d="M4 8h16M4 16h16"/></svg>
+    <div class="answer"><b>TF-IDF</b><span>How much the word weighs here</span></div>
+  </div>
+  <h3 class="ask">How rare is each word? Press one to see.</h3>
+  <div class="found">
+    <div class="hundred" id="hundred" aria-hidden="true"></div>
+    <p id="found-text"></p>
+  </div>
+  <div class="shelf" id="shelf" role="group" aria-label="Words and their rarity score">
+    {% for w, v in d.rarity %}<button type="button" class="iron" style="--h:{{ v }};--i:{{ loop.index0 }}" aria-label="{{ w }}, rarity {{ v }}"><b>{{ v }}</b><span>{{ w }}</span></button>{% endfor %}
+  </div>
+  <p class="note">Rarity score (IDF) learned from {{ d.dataset.train | count }} reviews. We count single words and pairs of words: {{ d.dataset.features | count }} in total.</p>
+</section>
+
+<section class="logreg" id="logreg">
+  <h2>Logistic Regression</h2>
+  <p class="claim">It learns how hard each word pushes.</p>
+  <p>During training the model gives every word a weight. Below zero pushes to negative, above zero pushes to positive. These are the strongest ones it learned.</p>
+  <div class="racks" id="racks">
+    {% for side in ("negative", "positive") %}
+    <div class="rack {{ side }}">
+      <h3>Pushes to {{ side }}</h3>
+      <ol>{% for w, v in d.vocabulary[side][:10] %}<li style="--w:{{ (v | abs) / 10.57 }};--i:{{ loop.index0 }}"><span>{{ w }}</span><b>{{ "%+.1f" | format(v) | replace("-", "−") }}</b></li>{% endfor %}</ol>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="adding">
+    <div>
+      <h3>Then it simply adds them up</h3>
+      <p>Each step is the word’s TF-IDF score times its learned weight. The final total becomes a percentage: <strong>{{ (1 - d.sample.positive) | percent }} negative</strong>.</p>
+      <p>This is why we chose it as our first model. It is fast, strong, and you can check its sum by hand.</p>
+      <figure class="curve"><svg id="curve" viewBox="0 0 420 250" role="img" aria-label="S-shaped curve that turns the total score into a chance. A total of −2.79 gives 5.8% positive."></svg><figcaption>This curve turns the total into a chance. It is the “logistic” in the name.</figcaption></figure>
+    </div>
+    <div>
+      <p class="now" id="now"></p>
+      <div class="ladder" id="ladder"></div>
+      <button type="button" class="again" id="sum-again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><span>Play again</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="bert night" id="bert">
+  <h2>DistilBERT</h2>
+  <p class="claim">It weighs words together.</p>
+  <p>Adding up single words has one weakness: it mostly ignores order. Swap two words and the meaning flips, but the bag of words stays almost the same.</p>
+  <div class="swap" id="swap">
+    {% for s in d.swap %}
+    <article>
+      <p class="quote">“{{ s.text }}”</p>
+      <dl>
+        <div class="{{ 'pos' if s.logreg >= 0.5 else 'neg' }}"><dt>Logistic Regression</dt><dd>{{ ([s.logreg, 1 - s.logreg] | max) | percent }} {{ "positive" if s.logreg >= 0.5 else "negative" }}{% if loop.index == 2 %}<em>Wrong</em>{% endif %}</dd></div>
+        <div class="{{ 'pos' if s.bert >= 0.5 else 'neg' }}"><dt>DistilBERT</dt><dd>{{ ([s.bert, 1 - s.bert] | max) | percent }} {{ "positive" if s.bert >= 0.5 else "negative" }}</dd></div>
+      </dl>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="attention">
+    <div>
+      <h3>Every word looks at the others</h3>
+      <p>DistilBERT has {{ d.bert.layers }} layers. In each one, every word looks at every other word and updates its meaning. Choose a word to see where it looks. Thicker lines mean stronger attention.</p>
+      <label for="layer">Layer <output id="layer-out">3</output> of 6</label>
+      <input type="range" id="layer" min="1" max="6" value="3">
+      <button type="button" class="again" id="look-again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><span>Read word by word</span></button>
+    </div>
+    <div id="arcs"></div>
+  </div>
+  <div class="training">
+    <figure>
+      <svg id="loss" viewBox="0 0 600 220" role="img" aria-label="Training error falls from 0.59 to about 0.17 over 5,000 steps"></svg>
+      <figcaption>Training error falls as it reads the reviews twice</figcaption>
+    </figure>
+    <div>
+      <h3>How we trained it</h3>
+      <p>DistilBERT already knew English. We trained it further on our {{ d.dataset.train | count }} reviews, which is called fine-tuning. It adjusted {{ (d.bert.parameters / 1000000) | round | int }} million numbers in {{ d.bert.minutes }} minutes on a graphics card.</p>
+      <p class="note">{{ d.bert.epochs }} rounds, batches of {{ d.bert.batch }}, learning rate {{ d.bert.learning_rate }}, first {{ d.bert.max_tokens }} word pieces of each review.</p>
+    </div>
+  </div>
+</section>
+
+<section class="compare" id="compare">
+  <h2>Comparison</h2>
+  <p class="claim">DistilBERT makes {{ (mistakes(lr) | int) - (mistakes(bt) | int) }} fewer mistakes.</p>
+  <p>Both models judged the same {{ d.dataset.test | count }} test reviews. Here we weigh only their mistakes, so the lighter side wins.</p>
+  <div class="scale" id="error-scale"></div>
+  <table>
+    <caption>Test results</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
+    <tbody>
+    {% for name, m in ((LOGREG, lr), (BERT, bt)) %}
+      <tr><th scope="row">{{ name }}</th><td>{{ m.accuracy | percent(2) }}</td><td>{{ m.precision_positive | percent }}</td><td>{{ m.recall_positive | percent }}</td><td>{{ m.f1_positive | percent }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="note">Precision, recall and F1 are for positive reviews. Results for negative reviews are almost the same.</p>
+  {% set h = d.head_to_head %}
+  <h3>Where do they differ?</h3>
+  <div class="split" id="split" role="img" aria-label="Both right {{ h.both }}, only DistilBERT right {{ h.only_bert }}, only Logistic Regression right {{ h.only_logreg }}, both wrong {{ h.neither }}">
+    <div style="flex-grow:{{ h.both }}" class="s1"></div><div style="flex-grow:{{ h.only_bert }}" class="s2"></div><div style="flex-grow:{{ h.only_logreg }}" class="s3"></div><div style="flex-grow:{{ h.neither }}" class="s4"></div>
+  </div>
+  <ul class="key">
+    <li class="s1"><b>{{ h.both | count }}</b> both right</li><li class="s2"><b>{{ h.only_bert }}</b> only DistilBERT right</li><li class="s3"><b>{{ h.only_logreg }}</b> only Logistic Regression right</li><li class="s4"><b>{{ h.neither }}</b> both wrong</li>
+  </ul>
+</section>
+
+<section class="reasons sky" id="reasons">
+  <h2>LIME and SHAP</h2>
+  <p class="claim">Two ways to ask “why?”</p>
+  <div class="methods">
+    <div>
+      <h3>LIME hides words and asks again</h3>
+      <p>It removes random words many times and watches how the answer moves. If the answer changes when “terrible” is hidden, then “terrible” mattered.</p>
+      <ol class="trials" id="trials"></ol>
+      <button type="button" class="again" id="lime-again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><span>Play again</span></button>
+    </div>
+    <div>
+      <h3>SHAP shares the result fairly</h3>
+      <p>It treats words like players in a team. Each word gets a fair share of the final score, based on what it adds next to the other words.</p>
+      <div class="shares" id="shares"></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="proof">
+  <h2>Testing the reasons</h2>
+  <p class="claim">Are they true? We checked.</p>
+  <p>We removed the five words each method called most important and asked the model again. If those words really mattered, its confidence must fall. Five random words are our control.</p>
+  <div class="falls" id="falls">
+    {% for name in (LOGREG, BERT) %}
+    <div>
+      <h3>{{ name }}</h3>
+      {% for method in ("LIME", "SHAP", "Random") %}{% set v = d.faithfulness[name][method].deletion %}
+      <div class="fall {{ method | lower }}"><span>{{ "Random words" if method == "Random" else method }}</span><i style="--w:{{ v / 0.4 }};--i:{{ loop.index0 }}"></i><b>−{{ (v * 100) | round(1) }} points</b></div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="agree">
+    <p>Random words change almost nothing. The words LIME and SHAP pick change a lot, so the reasons hold up.</p>
+    <p>The two methods do not always choose the same words. Their top five overlap by <strong>{{ d.agreement[LOGREG]["5"] | percent(0) }}</strong> for Logistic Regression but only <strong>{{ d.agreement[BERT]["5"] | percent(0) }}</strong> for DistilBERT. The better model is also the harder one to explain.</p>
+  </div>
+  <p class="note">Averages over 20 test reviews. Overlap is the Jaccard score: shared words divided by all words chosen.</p>
+</section>
+
+<section class="try night" id="try">
+  <h2>Try it</h2>
+  <p class="claim">Put a review on the scale.</p>
+  {% if online %}
+  <p>This online copy can weigh four ready reviews. To weigh your own words, <a href="{{ REPO }}#run-the-app">run the app on your computer</a>.</p>
+  <div class="picks" id="picks" role="group" aria-label="Ready reviews"></div>
+  {% else %}
+  <form id="form">
+    <label for="review">Write a review, or choose an example</label>
+    <div class="picks" id="picks"></div>
+    <textarea id="review" rows="3" maxlength="5000" placeholder="For example: The story was slow, but I loved the ending."></textarea>
+    <button type="submit">Weigh it</button>
+  </form>
+  {% endif %}
+  <p id="status" role="status"></p>
+  <div id="results"></div>
+</section>
+
+<section class="limits" id="limits">
+  <h2>Limits</h2>
+  <p class="claim">What it cannot do yet.</p>
+  <ul>
+    <li><strong>“{{ d.examples[3].text }}”</strong> This is praise, but both models call it negative. Words like “nothing” and “disappointed” are too heavy.</li>
+    <li>DistilBERT reads only the first {{ d.bert.max_tokens }} word pieces, so the end of a long review is not seen.</li>
+    <li>We tested the reasons on 20 reviews, because each explanation takes many model runs. More reviews would make this stronger.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Built with Python, scikit-learn, PyTorch, Hugging Face Transformers, LIME, SHAP and Flask. Fifth semester NLP project.</p>
+  <a href="{{ REPO }}">Code on GitHub</a>
+</footer>
+</body>
+</html>
