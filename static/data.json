@@ -1,0 +1,3493 @@
+{
+ "names": {
+  "logreg": "Logistic Regression",
+  "bert": "DistilBERT"
+ },
+ "dataset": {
+  "total": 50000,
+  "train": 40000,
+  "test": 10000,
+  "median_words": 173,
+  "longest_words": 2470,
+  "features": 2093256,
+  "overlap": 132
+ },
+ "cleaning": [
+  {
+   "step": "Original review",
+   "text": "Anyone who gives this movie less than 8 needs to step outside & puff a couple. Great story.<br /><br />Reality is for people who can't handle drugs."
+  },
+  {
+   "step": "Lowercase",
+   "text": "anyone who gives this movie less than 8 needs to step outside & puff a couple. great story.<br /><br />reality is for people who can't handle drugs."
+  },
+  {
+   "step": "Remove web tags",
+   "text": "anyone who gives this movie less than 8 needs to step outside & puff a couple. great story. reality is for people who can't handle drugs."
+  },
+  {
+   "step": "Remove links and numbers",
+   "text": "anyone who gives this movie less than needs to step outside & puff a couple. great story. reality is for people who can't handle drugs."
+  },
+  {
+   "step": "Remove punctuation",
+   "text": "anyone who gives this movie less than needs to step outside puff a couple great story reality is for people who can t handle drugs"
+  }
+ ],
+ "sample": {
+  "start": -0.0304,
+  "parts": [
+   {
+    "term": "terrible",
+    "tfidf": 0.1419,
+    "idf": 3.92,
+    "weight": -6.407,
+    "push": -0.9093
+   },
+   {
+    "term": "no",
+    "tfidf": 0.077,
+    "idf": 2.13,
+    "weight": -5.306,
+    "push": -0.4087
+   },
+   {
+    "term": "outstanding",
+    "tfidf": 0.1872,
+    "idf": 5.17,
+    "weight": 2.116,
+    "push": 0.3961
+   },
+   {
+    "term": "no sense",
+    "tfidf": 0.1984,
+    "idf": 5.48,
+    "weight": -1.702,
+    "push": -0.3376
+   },
+   {
+    "term": "plot",
+    "tfidf": 0.0946,
+    "idf": 2.62,
+    "weight": -3.425,
+    "push": -0.3241
+   },
+   {
+    "term": "acting",
+    "tfidf": 0.092,
+    "idf": 2.54,
+    "weight": -2.974,
+    "push": -0.2737
+   },
+   {
+    "term": "and",
+    "tfidf": 0.0374,
+    "idf": 1.04,
+    "weight": 5.356,
+    "push": 0.2006
+   },
+   {
+    "term": "effects",
+    "tfidf": 0.1303,
+    "idf": 3.6,
+    "weight": -1.238,
+    "push": -0.1613
+   },
+   {
+    "term": "terrible and",
+    "tfidf": 0.2366,
+    "idf": 6.54,
+    "weight": -0.624,
+    "push": -0.1476
+   },
+   {
+    "term": "made no",
+    "tfidf": 0.2437,
+    "idf": 6.74,
+    "weight": -0.592,
+    "push": -0.1443
+   },
+   {
+    "term": "but the",
+    "tfidf": 0.1116,
+    "idf": 3.08,
+    "weight": -1.166,
+    "push": -0.13
+   },
+   {
+    "term": "the plot",
+    "tfidf": 0.1175,
+    "idf": 3.25,
+    "weight": -1.057,
+    "push": -0.1242
+   },
+   {
+    "term": "visual",
+    "tfidf": 0.1797,
+    "idf": 4.97,
+    "weight": 0.682,
+    "push": 0.1226
+   },
+   {
+    "term": "was",
+    "tfidf": 0.0522,
+    "idf": 1.44,
+    "weight": -2.319,
+    "push": -0.121
+   },
+   {
+    "term": "were",
+    "tfidf": 0.0836,
+    "idf": 2.31,
+    "weight": -1.348,
+    "push": -0.1127
+   },
+   {
+    "term": "the acting",
+    "tfidf": 0.1203,
+    "idf": 3.32,
+    "weight": -0.812,
+    "push": -0.0976
+   },
+   {
+    "term": "absolutely terrible",
+    "tfidf": 0.268,
+    "idf": 7.41,
+    "weight": -0.354,
+    "push": -0.0949
+   },
+   {
+    "term": "the visual",
+    "tfidf": 0.2317,
+    "idf": 6.4,
+    "weight": 0.405,
+    "push": 0.0938
+   },
+   {
+    "term": "made",
+    "tfidf": 0.0868,
+    "idf": 2.4,
+    "weight": -1.019,
+    "push": -0.0884
+   },
+   {
+    "term": "sense but",
+    "tfidf": 0.2556,
+    "idf": 7.06,
+    "weight": 0.306,
+    "push": 0.0782
+   },
+   {
+    "term": "sense",
+    "tfidf": 0.128,
+    "idf": 3.54,
+    "weight": -0.581,
+    "push": -0.0743
+   },
+   {
+    "term": "acting was",
+    "tfidf": 0.1726,
+    "idf": 4.77,
+    "weight": -0.353,
+    "push": -0.0609
+   },
+   {
+    "term": "were outstanding",
+    "tfidf": 0.3268,
+    "idf": 9.03,
+    "weight": 0.185,
+    "push": 0.0605
+   },
+   {
+    "term": "absolutely",
+    "tfidf": 0.1412,
+    "idf": 3.9,
+    "weight": -0.408,
+    "push": -0.0576
+   },
+   {
+    "term": "effects were",
+    "tfidf": 0.2253,
+    "idf": 6.23,
+    "weight": -0.205,
+    "push": -0.0461
+   },
+   {
+    "term": "was absolutely",
+    "tfidf": 0.229,
+    "idf": 6.33,
+    "weight": 0.179,
+    "push": 0.0409
+   },
+   {
+    "term": "visual effects",
+    "tfidf": 0.247,
+    "idf": 6.83,
+    "weight": -0.16,
+    "push": -0.0396
+   },
+   {
+    "term": "the",
+    "tfidf": 0.1095,
+    "idf": 1.01,
+    "weight": 0.334,
+    "push": 0.0366
+   },
+   {
+    "term": "but",
+    "tfidf": 0.0482,
+    "idf": 1.33,
+    "weight": -0.68,
+    "push": -0.0328
+   },
+   {
+    "term": "plot made",
+    "tfidf": 0.3328,
+    "idf": 9.2,
+    "weight": -0.076,
+    "push": -0.0252
+   },
+   {
+    "term": "and the",
+    "tfidf": 0.0717,
+    "idf": 1.98,
+    "weight": 0.338,
+    "push": 0.0242
+   }
+  ],
+  "total": -2.7888,
+  "positive": 0.0579,
+  "text": "The acting was absolutely terrible and the plot made no sense, but the visual effects were outstanding.",
+  "without": {
+   "": 0.0579,
+   "acting": 0.0888,
+   "and": 0.046,
+   "effects": 0.0752,
+   "no": 0.1224,
+   "outstanding": 0.0293,
+   "plot": 0.0862,
+   "terrible": 0.1592,
+   "visual": 0.0411,
+   "was": 0.0714,
+   "acting and": 0.0713,
+   "acting effects": 0.1132,
+   "acting no": 0.1809,
+   "acting outstanding": 0.0476,
+   "acting plot": 0.1307,
+   "acting terrible": 0.2296,
+   "acting visual": 0.0655,
+   "acting was": 0.0898,
+   "and effects": 0.0602,
+   "and no": 0.0985,
+   "and outstanding": 0.0226,
+   "and plot": 0.0687,
+   "and terrible": 0.1248,
+   "and visual": 0.0321,
+   "and was": 0.0574,
+   "effects no": 0.1548,
+   "effects outstanding": 0.0397,
+   "effects plot": 0.111,
+   "effects terrible": 0.1983,
+   "effects visual": 0.0487,
+   "effects was": 0.0912,
+   "no outstanding": 0.0671,
+   "no plot": 0.1799,
+   "no terrible": 0.3059,
+   "no visual": 0.0919,
+   "no was": 0.1455,
+   "outstanding plot": 0.0448,
+   "outstanding terrible": 0.0916,
+   "outstanding visual": 0.0188,
+   "outstanding was": 0.0382,
+   "plot terrible": 0.2302,
+   "plot visual": 0.0626,
+   "plot was": 0.1048,
+   "terrible visual": 0.1232,
+   "terrible was": 0.186,
+   "visual was": 0.0524,
+   "acting and effects": 0.0917,
+   "acting and no": 0.148,
+   "acting and outstanding": 0.0371,
+   "acting and plot": 0.1056,
+   "acting and terrible": 0.1859,
+   "acting and visual": 0.0516,
+   "acting and was": 0.0718,
+   "acting effects no": 0.2233,
+   "acting effects outstanding": 0.0634,
+   "acting effects plot": 0.1647,
+   "acting effects terrible": 0.2784,
+   "acting effects visual": 0.0778,
+   "acting effects was": 0.1151,
+   "acting no outstanding": 0.1066,
+   "acting no plot": 0.2589,
+   "acting no terrible": 0.4093,
+   "acting no visual": 0.1419,
+   "acting no was": 0.1855,
+   "acting outstanding plot": 0.0727,
+   "acting outstanding terrible": 0.1423,
+   "acting outstanding visual": 0.032,
+   "acting outstanding was": 0.0473,
+   "acting plot terrible": 0.3212,
+   "acting plot visual": 0.099,
+   "acting plot was": 0.1333,
+   "acting terrible visual": 0.1856,
+   "acting terrible was": 0.2364,
+   "acting visual was": 0.0657,
+   "and effects no": 0.126,
+   "and effects outstanding": 0.0309,
+   "and effects plot": 0.0893,
+   "and effects terrible": 0.1587,
+   "and effects visual": 0.0378,
+   "and effects was": 0.0739,
+   "and no outstanding": 0.0522,
+   "and no plot": 0.1462,
+   "and no terrible": 0.2531,
+   "and no visual": 0.0724,
+   "and no was": 0.1188,
+   "and outstanding plot": 0.0345,
+   "and outstanding terrible": 0.0672,
+   "and outstanding visual": 0.0142,
+   "and outstanding was": 0.0299,
+   "and plot terrible": 0.1848,
+   "and plot visual": 0.0488,
+   "and plot was": 0.0846,
+   "and terrible visual": 0.093,
+   "and terrible was": 0.149,
+   "and visual was": 0.0414,
+   "effects no outstanding": 0.0891,
+   "effects no plot": 0.2237,
+   "effects no terrible": 0.3636,
+   "effects no visual": 0.1098,
+   "effects no was": 0.181,
+   "effects outstanding plot": 0.0605,
+   "effects outstanding terrible": 0.1197,
+   "effects outstanding visual": 0.022,
+   "effects outstanding was": 0.0508,
+   "effects plot terrible": 0.2807,
+   "effects plot visual": 0.0746,
+   "effects plot was": 0.1325,
+   "effects terrible visual": 0.147,
+   "effects terrible was": 0.2277,
+   "effects visual was": 0.062,
+   "no outstanding plot": 0.1033,
+   "no outstanding terrible": 0.1988,
+   "no outstanding visual": 0.0456,
+   "no outstanding was": 0.0844,
+   "no plot terrible": 0.4166,
+   "no plot visual": 0.1394,
+   "no plot was": 0.2095,
+   "no terrible visual": 0.2546,
+   "no terrible was": 0.3413,
+   "no visual was": 0.1128,
+   "outstanding plot terrible": 0.1396,
+   "outstanding plot visual": 0.0292,
+   "outstanding plot was": 0.0577,
+   "outstanding terrible visual": 0.0645,
+   "outstanding terrible was": 0.1128,
+   "outstanding visual was": 0.0257,
+   "plot terrible visual": 0.1843,
+   "plot terrible was": 0.2629,
+   "plot visual was": 0.0786,
+   "terrible visual was": 0.1481,
+   "acting and effects no": 0.1851,
+   "acting and effects outstanding": 0.0499,
+   "acting and effects plot": 0.1345,
+   "acting and effects terrible": 0.2302,
+   "acting and effects visual": 0.0612,
+   "acting and effects was": 0.0929,
+   "acting and no outstanding": 0.0841,
+   "acting and no plot": 0.215,
+   "acting and no terrible": 0.3515,
+   "acting and no visual": 0.1136,
+   "acting and no was": 0.1513,
+   "acting and outstanding plot": 0.0567,
+   "acting and outstanding terrible": 0.1082,
+   "acting and outstanding visual": 0.0244,
+   "acting and outstanding was": 0.0366,
+   "acting and plot terrible": 0.2675,
+   "acting and plot visual": 0.0782,
+   "acting and plot was": 0.1072,
+   "acting and terrible visual": 0.1451,
+   "acting and terrible was": 0.1908,
+   "acting and visual was": 0.0514,
+   "acting effects no outstanding": 0.1382,
+   "acting effects no plot": 0.3126,
+   "acting effects no terrible": 0.4711,
+   "acting effects no visual": 0.1692,
+   "acting effects no was": 0.2298,
+   "acting effects outstanding plot": 0.0961,
+   "acting effects outstanding terrible": 0.1812,
+   "acting effects outstanding visual": 0.038,
+   "acting effects outstanding was": 0.0635,
+   "acting effects plot terrible": 0.3797,
+   "acting effects plot visual": 0.1183,
+   "acting effects plot was": 0.1687,
+   "acting effects terrible visual": 0.22,
+   "acting effects terrible was": 0.2872,
+   "acting effects visual was": 0.0783,
+   "acting no outstanding plot": 0.1615,
+   "acting no outstanding terrible": 0.2898,
+   "acting no outstanding visual": 0.0764,
+   "acting no outstanding was": 0.1079,
+   "acting no plot terrible": 0.5303,
+   "acting no plot visual": 0.2106,
+   "acting no plot was": 0.2671,
+   "acting no terrible visual": 0.3564,
+   "acting no terrible was": 0.4234,
+   "acting no visual was": 0.1448,
+   "acting outstanding plot terrible": 0.212,
+   "acting outstanding plot visual": 0.05,
+   "acting outstanding plot was": 0.0729,
+   "acting outstanding terrible visual": 0.1057,
+   "acting outstanding terrible was": 0.1451,
+   "acting outstanding visual was": 0.0312,
+   "acting plot terrible visual": 0.2695,
+   "acting plot terrible was": 0.332,
+   "acting plot visual was": 0.1002,
+   "acting terrible visual was": 0.1904,
+   "and effects no outstanding": 0.07,
+   "and effects no plot": 0.1843,
+   "and effects no terrible": 0.3078,
+   "and effects no visual": 0.0864,
+   "and effects no was": 0.1493,
+   "and effects outstanding plot": 0.0471,
+   "and effects outstanding terrible": 0.0901,
+   "and effects outstanding visual": 0.0165,
+   "and effects outstanding was": 0.04,
+   "and effects plot terrible": 0.2307,
+   "and effects plot visual": 0.058,
+   "and effects plot was": 0.108,
+   "and effects terrible visual": 0.1115,
+   "and effects terrible was": 0.186,
+   "and effects visual was": 0.0488,
+   "and no outstanding plot": 0.0806,
+   "and no outstanding terrible": 0.154,
+   "and no outstanding visual": 0.0346,
+   "and no outstanding was": 0.0666,
+   "and no plot terrible": 0.3566,
+   "and no plot visual": 0.1106,
+   "and no plot was": 0.1728,
+   "and no terrible visual": 0.2035,
+   "and no terrible was": 0.2881,
+   "and no visual was": 0.0902,
+   "and outstanding plot terrible": 0.1046,
+   "and outstanding plot visual": 0.022,
+   "and outstanding plot was": 0.0452,
+   "and outstanding terrible visual": 0.0449,
+   "and outstanding terrible was": 0.0852,
+   "and outstanding visual was": 0.0197,
+   "and plot terrible visual": 0.1424,
+   "and plot terrible was": 0.2158,
+   "and plot visual was": 0.0622,
+   "and terrible visual was": 0.1148,
+   "effects no outstanding plot": 0.1355,
+   "effects no outstanding terrible": 0.2493,
+   "effects no outstanding visual": 0.0547,
+   "effects no outstanding was": 0.1097,
+   "effects no plot terrible": 0.4805,
+   "effects no plot visual": 0.1671,
+   "effects no plot was": 0.2558,
+   "effects no terrible visual": 0.3004,
+   "effects no terrible was": 0.3991,
+   "effects no visual was": 0.134,
+   "effects outstanding plot terrible": 0.1797,
+   "effects outstanding plot visual": 0.0347,
+   "effects outstanding plot was": 0.0762,
+   "effects outstanding terrible visual": 0.0777,
+   "effects outstanding terrible was": 0.1444,
+   "effects outstanding visual was": 0.0303,
+   "effects plot terrible visual": 0.2197,
+   "effects plot terrible was": 0.3151,
+   "effects plot visual was": 0.0935,
+   "effects terrible visual was": 0.1755,
+   "no outstanding plot terrible": 0.2921,
+   "no outstanding plot visual": 0.0723,
+   "no outstanding plot was": 0.1273,
+   "no outstanding terrible visual": 0.152,
+   "no outstanding terrible was": 0.2327,
+   "no outstanding visual was": 0.06,
+   "no plot terrible visual": 0.3616,
+   "no plot terrible was": 0.453,
+   "no plot visual was": 0.1674,
+   "no terrible visual was": 0.2908,
+   "outstanding plot terrible visual": 0.1017,
+   "outstanding plot terrible was": 0.1681,
+   "outstanding plot visual was": 0.0396,
+   "outstanding terrible visual was": 0.0829,
+   "plot terrible visual was": 0.2163,
+   "acting and effects no outstanding": 0.1104,
+   "acting and effects no plot": 0.2636,
+   "acting and effects no terrible": 0.4134,
+   "acting and effects no visual": 0.1356,
+   "acting and effects no was": 0.19,
+   "acting and effects outstanding plot": 0.0758,
+   "acting and effects outstanding terrible": 0.1412,
+   "acting and effects outstanding visual": 0.0288,
+   "acting and effects outstanding was": 0.0496,
+   "acting and effects plot terrible": 0.3235,
+   "acting and effects plot visual": 0.0934,
+   "acting and effects plot was": 0.1372,
+   "acting and effects terrible visual": 0.1736,
+   "acting and effects terrible was": 0.237,
+   "acting and effects visual was": 0.0611,
+   "acting and no outstanding plot": 0.1285,
+   "acting and no outstanding terrible": 0.2344,
+   "acting and no outstanding visual": 0.0587,
+   "acting and no outstanding was": 0.0846,
+   "acting and no plot terrible": 0.4715,
+   "acting and no plot visual": 0.1706,
+   "acting and no plot was": 0.2212,
+   "acting and no terrible visual": 0.2971,
+   "acting and no terrible was": 0.3638,
+   "acting and no visual was": 0.1153,
+   "acting and outstanding plot terrible": 0.1654,
+   "acting and outstanding plot visual": 0.038,
+   "acting and outstanding plot was": 0.0564,
+   "acting and outstanding terrible visual": 0.0766,
+   "acting and outstanding terrible was": 0.1095,
+   "acting and outstanding visual was": 0.0236,
+   "acting and plot terrible visual": 0.217,
+   "acting and plot terrible was": 0.2761,
+   "acting and plot visual was": 0.0787,
+   "acting and terrible visual was": 0.1481,
+   "acting effects no outstanding plot": 0.2057,
+   "acting effects no outstanding terrible": 0.3506,
+   "acting effects no outstanding visual": 0.0921,
+   "acting effects no outstanding was": 0.1409,
+   "acting effects no plot terrible": 0.5917,
+   "acting effects no plot visual": 0.2502,
+   "acting effects no plot was": 0.323,
+   "acting effects no terrible visual": 0.4126,
+   "acting effects no terrible was": 0.4867,
+   "acting effects no visual was": 0.1732,
+   "acting effects outstanding plot terrible": 0.2641,
+   "acting effects outstanding plot visual": 0.0599,
+   "acting effects outstanding plot was": 0.0971,
+   "acting effects outstanding terrible visual": 0.1275,
+   "acting effects outstanding terrible was": 0.1858,
+   "acting effects outstanding visual was": 0.0371,
+   "acting effects plot terrible visual": 0.317,
+   "acting effects plot terrible was": 0.3926,
+   "acting effects plot visual was": 0.1201,
+   "acting effects terrible visual was": 0.2265,
+   "acting no outstanding plot terrible": 0.406,
+   "acting no outstanding plot visual": 0.1199,
+   "acting no outstanding plot was": 0.1651,
+   "acting no outstanding terrible visual": 0.2348,
+   "acting no outstanding terrible was": 0.2997,
+   "acting no outstanding visual was": 0.0764,
+   "acting no plot terrible visual": 0.4803,
+   "acting no plot terrible was": 0.5479,
+   "acting no plot visual was": 0.2166,
+   "acting no terrible visual was": 0.3691,
+   "acting outstanding plot terrible visual": 0.1638,
+   "acting outstanding plot terrible was": 0.2181,
+   "acting outstanding plot visual was": 0.0493,
+   "acting outstanding terrible visual was": 0.1067,
+   "acting plot terrible visual was": 0.2783,
+   "and effects no outstanding plot": 0.1072,
+   "and effects no outstanding terrible": 0.1985,
+   "and effects no outstanding visual": 0.0412,
+   "and effects no outstanding was": 0.0875,
+   "and effects no plot terrible": 0.4209,
+   "and effects no plot visual": 0.1327,
+   "and effects no plot was": 0.2139,
+   "and effects no terrible visual": 0.2431,
+   "and effects no terrible was": 0.3439,
+   "and effects no visual was": 0.1072,
+   "and effects outstanding plot terrible": 0.1383,
+   "and effects outstanding plot visual": 0.0259,
+   "and effects outstanding plot was": 0.0602,
+   "and effects outstanding terrible visual": 0.054,
+   "and effects outstanding terrible was": 0.1115,
+   "and effects outstanding visual was": 0.0231,
+   "and effects plot terrible visual": 0.1713,
+   "and effects plot terrible was": 0.2641,
+   "and effects plot visual was": 0.0739,
+   "and effects terrible visual was": 0.1369,
+   "and no outstanding plot terrible": 0.2341,
+   "and no outstanding plot visual": 0.0548,
+   "and no outstanding plot was": 0.1011,
+   "and no outstanding terrible visual": 0.1118,
+   "and no outstanding terrible was": 0.1853,
+   "and no outstanding visual was": 0.0463,
+   "and no plot terrible visual": 0.2997,
+   "and no plot terrible was": 0.3948,
+   "and no plot visual was": 0.1351,
+   "and no terrible visual was": 0.2383,
+   "and outstanding plot terrible visual": 0.0721,
+   "and outstanding plot terrible was": 0.1298,
+   "and outstanding plot visual was": 0.0303,
+   "and outstanding terrible visual was": 0.0599,
+   "and plot terrible visual was": 0.1718,
+   "effects no outstanding plot terrible": 0.3556,
+   "effects no outstanding plot visual": 0.0876,
+   "effects no outstanding plot was": 0.1633,
+   "effects no outstanding terrible visual": 0.1841,
+   "effects no outstanding terrible was": 0.2855,
+   "effects no outstanding visual was": 0.0719,
+   "effects no plot terrible visual": 0.4205,
+   "effects no plot terrible was": 0.5147,
+   "effects no plot visual was": 0.199,
+   "effects no terrible visual was": 0.3392,
+   "effects outstanding plot terrible visual": 0.1235,
+   "effects outstanding plot terrible was": 0.2116,
+   "effects outstanding plot visual was": 0.0471,
+   "effects outstanding terrible visual was": 0.0994,
+   "effects plot terrible visual was": 0.2553,
+   "no outstanding plot terrible visual": 0.2342,
+   "no outstanding plot terrible was": 0.3318,
+   "no outstanding plot visual was": 0.0933,
+   "no outstanding terrible visual was": 0.1845,
+   "no plot terrible visual was": 0.4011,
+   "outstanding plot terrible visual was": 0.1277,
+   "acting and effects no outstanding plot": 0.1662,
+   "acting and effects no outstanding terrible": 0.2914,
+   "acting and effects no outstanding visual": 0.0706,
+   "acting and effects no outstanding was": 0.1119,
+   "acting and effects no plot terrible": 0.5366,
+   "acting and effects no plot visual": 0.2037,
+   "acting and effects no plot was": 0.272,
+   "acting and effects no terrible visual": 0.3495,
+   "acting and effects no terrible was": 0.4278,
+   "acting and effects no visual was": 0.1382,
+   "acting and effects outstanding plot terrible": 0.2119,
+   "acting and effects outstanding plot visual": 0.0454,
+   "acting and effects outstanding plot was": 0.0761,
+   "acting and effects outstanding terrible visual": 0.0927,
+   "acting and effects outstanding terrible was": 0.1439,
+   "acting and effects outstanding visual was": 0.0278,
+   "acting and effects plot terrible visual": 0.2586,
+   "acting and effects plot terrible was": 0.3345,
+   "acting and effects plot visual was": 0.0942,
+   "acting and effects terrible visual was": 0.1778,
+   "acting and no outstanding plot terrible": 0.3414,
+   "acting and no outstanding plot visual": 0.0926,
+   "acting and no outstanding plot was": 0.1306,
+   "acting and no outstanding terrible visual": 0.1816,
+   "acting and no outstanding terrible was": 0.2416,
+   "acting and no outstanding visual was": 0.0582,
+   "acting and no plot terrible visual": 0.4165,
+   "acting and no plot terrible was": 0.4883,
+   "acting and no plot visual was": 0.1747,
+   "acting and no terrible visual was": 0.3075,
+   "acting and outstanding plot terrible visual": 0.1216,
+   "acting and outstanding plot terrible was": 0.1692,
+   "acting and outstanding plot visual was": 0.0371,
+   "acting and outstanding terrible visual was": 0.0764,
+   "acting and plot terrible visual was": 0.2233,
+   "acting effects no outstanding plot terrible": 0.4745,
+   "acting effects no outstanding plot visual": 0.1455,
+   "acting effects no outstanding plot was": 0.2115,
+   "acting effects no outstanding terrible visual": 0.2814,
+   "acting effects no outstanding terrible was": 0.3631,
+   "acting effects no outstanding visual was": 0.0924,
+   "acting effects no plot terrible visual": 0.5444,
+   "acting effects no plot terrible was": 0.6098,
+   "acting effects no plot visual was": 0.2582,
+   "acting effects no terrible visual was": 0.4279,
+   "acting effects outstanding plot terrible visual": 0.1981,
+   "acting effects outstanding plot terrible was": 0.2727,
+   "acting effects outstanding plot visual was": 0.0593,
+   "acting effects outstanding terrible visual was": 0.1294,
+   "acting effects plot terrible visual was": 0.3283,
+   "acting no outstanding plot terrible visual": 0.3459,
+   "acting no outstanding plot terrible was": 0.4213,
+   "acting no outstanding plot visual was": 0.1214,
+   "acting no outstanding terrible visual was": 0.2421,
+   "acting no plot terrible visual was": 0.4979,
+   "acting outstanding plot terrible visual was": 0.1673,
+   "and effects no outstanding plot terrible": 0.2937,
+   "and effects no outstanding plot visual": 0.0661,
+   "and effects no outstanding plot was": 0.1314,
+   "and effects no outstanding terrible visual": 0.1365,
+   "and effects no outstanding terrible was": 0.2331,
+   "and effects no outstanding visual was": 0.0553,
+   "and effects no plot terrible visual": 0.3545,
+   "and effects no plot terrible was": 0.4578,
+   "and effects no plot visual was": 0.161,
+   "and effects no terrible visual was": 0.2815,
+   "and effects outstanding plot terrible visual": 0.0877,
+   "and effects outstanding plot terrible was": 0.1674,
+   "and effects outstanding plot visual was": 0.0359,
+   "and effects outstanding terrible visual was": 0.072,
+   "and effects plot terrible visual was": 0.2048,
+   "and no outstanding plot terrible visual": 0.1784,
+   "and no outstanding plot terrible was": 0.2732,
+   "and no outstanding plot visual was": 0.0722,
+   "and no outstanding terrible visual was": 0.1408,
+   "and no plot terrible visual was": 0.3402,
+   "and outstanding plot terrible visual was": 0.0941,
+   "effects no outstanding plot terrible visual": 0.2827,
+   "effects no outstanding plot terrible was": 0.3953,
+   "effects no outstanding plot visual was": 0.1126,
+   "effects no outstanding terrible visual was": 0.2212,
+   "effects no plot terrible visual was": 0.4601,
+   "effects outstanding plot terrible visual was": 0.1539,
+   "no outstanding plot terrible visual was": 0.2751,
+   "acting and effects no outstanding plot terrible": 0.4103,
+   "acting and effects no outstanding plot visual": 0.1124,
+   "acting and effects no outstanding plot was": 0.1701,
+   "acting and effects no outstanding terrible visual": 0.2205,
+   "acting and effects no outstanding terrible was": 0.3014,
+   "acting and effects no outstanding visual was": 0.0702,
+   "acting and effects no plot terrible visual": 0.4807,
+   "acting and effects no plot terrible was": 0.5547,
+   "acting and effects no plot visual was": 0.2094,
+   "acting and effects no terrible visual was": 0.3625,
+   "acting and effects outstanding plot terrible visual": 0.1484,
+   "acting and effects outstanding plot terrible was": 0.218,
+   "acting and effects outstanding plot visual was": 0.0444,
+   "acting and effects outstanding terrible visual was": 0.0928,
+   "acting and effects plot terrible visual was": 0.2672,
+   "acting and no outstanding plot terrible visual": 0.2791,
+   "acting and no outstanding plot terrible was": 0.3543,
+   "acting and no outstanding plot visual was": 0.0929,
+   "acting and no outstanding terrible visual was": 0.186,
+   "acting and no plot terrible visual was": 0.4325,
+   "acting and outstanding plot terrible visual was": 0.123,
+   "acting effects no outstanding plot terrible visual": 0.4085,
+   "acting effects no outstanding plot terrible was": 0.492,
+   "acting effects no outstanding plot visual was": 0.148,
+   "acting effects no outstanding terrible visual was": 0.2913,
+   "acting effects no plot terrible visual was": 0.5641,
+   "acting effects outstanding plot terrible visual was": 0.2034,
+   "acting no outstanding plot terrible visual was": 0.3593,
+   "and effects no outstanding plot terrible visual": 0.2184,
+   "and effects no outstanding plot terrible was": 0.3343,
+   "and effects no outstanding plot visual was": 0.087,
+   "and effects no outstanding terrible visual was": 0.1704,
+   "and effects no plot terrible visual was": 0.3967,
+   "and effects outstanding plot terrible visual was": 0.1141,
+   "and no outstanding plot terrible visual was": 0.2173,
+   "effects no outstanding plot terrible visual was": 0.3271,
+   "acting and effects no outstanding plot terrible visual": 0.3361,
+   "acting and effects no outstanding plot terrible was": 0.4261,
+   "acting and effects no outstanding plot visual was": 0.1133,
+   "acting and effects no outstanding terrible visual was": 0.227,
+   "acting and effects no plot terrible visual was": 0.4995,
+   "acting and effects outstanding plot terrible visual was": 0.1508,
+   "acting and no outstanding plot terrible visual was": 0.2891,
+   "acting effects no outstanding plot terrible visual was": 0.4254,
+   "and effects no outstanding plot terrible visual was": 0.2624,
+   "acting and effects no outstanding plot terrible visual was": 0.3497
+  }
+ },
+ "vocabulary": {
+  "negative": [
+   [
+    "bad",
+    -10.57
+   ],
+   [
+    "worst",
+    -9.11
+   ],
+   [
+    "awful",
+    -7.59
+   ],
+   [
+    "boring",
+    -7.01
+   ],
+   [
+    "poor",
+    -6.64
+   ],
+   [
+    "terrible",
+    -6.41
+   ],
+   [
+    "waste",
+    -6.22
+   ],
+   [
+    "nothing",
+    -6.16
+   ],
+   [
+    "no",
+    -5.31
+   ],
+   [
+    "worse",
+    -5.09
+   ],
+   [
+    "stupid",
+    -5.08
+   ],
+   [
+    "minutes",
+    -4.82
+   ],
+   [
+    "horrible",
+    -4.76
+   ],
+   [
+    "even",
+    -4.65
+   ]
+  ],
+  "positive": [
+   [
+    "great",
+    10.06
+   ],
+   [
+    "excellent",
+    6.97
+   ],
+   [
+    "best",
+    5.4
+   ],
+   [
+    "wonderful",
+    5.39
+   ],
+   [
+    "and",
+    5.36
+   ],
+   [
+    "perfect",
+    5.28
+   ],
+   [
+    "amazing",
+    4.69
+   ],
+   [
+    "love",
+    4.63
+   ],
+   [
+    "fun",
+    4.59
+   ],
+   [
+    "well",
+    4.44
+   ],
+   [
+    "loved",
+    4.13
+   ],
+   [
+    "it",
+    4.11
+   ],
+   [
+    "brilliant",
+    4.07
+   ],
+   [
+    "today",
+    4.06
+   ]
+  ]
+ },
+ "rarity": [
+  [
+   "the",
+   1.01
+  ],
+  [
+   "and",
+   1.04
+  ],
+  [
+   "movie",
+   1.49
+  ],
+  [
+   "plot",
+   2.62
+  ],
+  [
+   "acting",
+   2.54
+  ],
+  [
+   "terrible",
+   3.92
+  ],
+  [
+   "outstanding",
+   5.17
+  ],
+  [
+   "cardboard",
+   6.39
+  ]
+ ],
+ "found_in": [
+  39651,
+  38624,
+  24441,
+  7948,
+  8546,
+  2151,
+  615,
+  181
+ ],
+ "bert": {
+  "layers": 6,
+  "heads": 12,
+  "parameters": 66955010,
+  "max_tokens": 256,
+  "epochs": 2,
+  "batch": 16,
+  "learning_rate": "0.00002",
+  "minutes": 9.1,
+  "loss": [
+   [
+    50,
+    0.589427
+   ],
+   [
+    100,
+    0.371262
+   ],
+   [
+    150,
+    0.393107
+   ],
+   [
+    200,
+    0.302557
+   ],
+   [
+    250,
+    0.304783
+   ],
+   [
+    300,
+    0.313447
+   ],
+   [
+    350,
+    0.281112
+   ],
+   [
+    400,
+    0.277263
+   ],
+   [
+    450,
+    0.292979
+   ],
+   [
+    500,
+    0.243262
+   ],
+   [
+    550,
+    0.30449
+   ],
+   [
+    600,
+    0.274631
+   ],
+   [
+    650,
+    0.294216
+   ],
+   [
+    700,
+    0.288797
+   ],
+   [
+    750,
+    0.297107
+   ],
+   [
+    800,
+    0.230087
+   ],
+   [
+    850,
+    0.277003
+   ],
+   [
+    900,
+    0.261043
+   ],
+   [
+    950,
+    0.263378
+   ],
+   [
+    1000,
+    0.253753
+   ],
+   [
+    1050,
+    0.254185
+   ],
+   [
+    1100,
+    0.248018
+   ],
+   [
+    1150,
+    0.232834
+   ],
+   [
+    1200,
+    0.242507
+   ],
+   [
+    1250,
+    0.241004
+   ],
+   [
+    1300,
+    0.278691
+   ],
+   [
+    1350,
+    0.228825
+   ],
+   [
+    1400,
+    0.242007
+   ],
+   [
+    1450,
+    0.27289
+   ],
+   [
+    1500,
+    0.22474
+   ],
+   [
+    1550,
+    0.254617
+   ],
+   [
+    1600,
+    0.257702
+   ],
+   [
+    1650,
+    0.246575
+   ],
+   [
+    1700,
+    0.228206
+   ],
+   [
+    1750,
+    0.240816
+   ],
+   [
+    1800,
+    0.271122
+   ],
+   [
+    1850,
+    0.258311
+   ],
+   [
+    1900,
+    0.228281
+   ],
+   [
+    1950,
+    0.247756
+   ],
+   [
+    2000,
+    0.221735
+   ],
+   [
+    2050,
+    0.229955
+   ],
+   [
+    2100,
+    0.307797
+   ],
+   [
+    2150,
+    0.209863
+   ],
+   [
+    2200,
+    0.211703
+   ],
+   [
+    2250,
+    0.224777
+   ],
+   [
+    2300,
+    0.231674
+   ],
+   [
+    2350,
+    0.231815
+   ],
+   [
+    2400,
+    0.225177
+   ],
+   [
+    2450,
+    0.244392
+   ],
+   [
+    2500,
+    0.237712
+   ],
+   [
+    2550,
+    0.151901
+   ],
+   [
+    2600,
+    0.162394
+   ],
+   [
+    2650,
+    0.184015
+   ],
+   [
+    2700,
+    0.181438
+   ],
+   [
+    2750,
+    0.197681
+   ],
+   [
+    2800,
+    0.168351
+   ],
+   [
+    2850,
+    0.18479
+   ],
+   [
+    2900,
+    0.152235
+   ],
+   [
+    2950,
+    0.178738
+   ],
+   [
+    3000,
+    0.15731
+   ],
+   [
+    3050,
+    0.147896
+   ],
+   [
+    3100,
+    0.12667
+   ],
+   [
+    3150,
+    0.2064
+   ],
+   [
+    3200,
+    0.117538
+   ],
+   [
+    3250,
+    0.192931
+   ],
+   [
+    3300,
+    0.186045
+   ],
+   [
+    3350,
+    0.165437
+   ],
+   [
+    3400,
+    0.17623
+   ],
+   [
+    3450,
+    0.150747
+   ],
+   [
+    3500,
+    0.153229
+   ],
+   [
+    3550,
+    0.155199
+   ],
+   [
+    3600,
+    0.146696
+   ],
+   [
+    3650,
+    0.1663
+   ],
+   [
+    3700,
+    0.135272
+   ],
+   [
+    3750,
+    0.15281
+   ],
+   [
+    3800,
+    0.165048
+   ],
+   [
+    3850,
+    0.172894
+   ],
+   [
+    3900,
+    0.139563
+   ],
+   [
+    3950,
+    0.114042
+   ],
+   [
+    4000,
+    0.141553
+   ],
+   [
+    4050,
+    0.212912
+   ],
+   [
+    4100,
+    0.147071
+   ],
+   [
+    4150,
+    0.142583
+   ],
+   [
+    4200,
+    0.168553
+   ],
+   [
+    4250,
+    0.145942
+   ],
+   [
+    4300,
+    0.156657
+   ],
+   [
+    4350,
+    0.162878
+   ],
+   [
+    4400,
+    0.17108
+   ],
+   [
+    4450,
+    0.183511
+   ],
+   [
+    4500,
+    0.187245
+   ],
+   [
+    4550,
+    0.166208
+   ],
+   [
+    4600,
+    0.123079
+   ],
+   [
+    4650,
+    0.160371
+   ],
+   [
+    4700,
+    0.16605
+   ],
+   [
+    4750,
+    0.138171
+   ],
+   [
+    4800,
+    0.131284
+   ],
+   [
+    4850,
+    0.157196
+   ],
+   [
+    4900,
+    0.153438
+   ],
+   [
+    4950,
+    0.15218
+   ],
+   [
+    5000,
+    0.190891
+   ]
+  ],
+  "attention": [
+   {
+    "words": [
+     "i",
+     "expected",
+     "to",
+     "hate",
+     "it",
+     "but",
+     "i",
+     "loved",
+     "every",
+     "minute"
+    ],
+    "layers": [
+     [
+      [
+       0.049,
+       0.292,
+       0.065,
+       0.154,
+       0.053,
+       0.039,
+       0.119,
+       0.114,
+       0.051,
+       0.064
+      ],
+      [
+       0.199,
+       0.096,
+       0.171,
+       0.124,
+       0.065,
+       0.06,
+       0.038,
+       0.1,
+       0.066,
+       0.08
+      ],
+      [
+       0.061,
+       0.359,
+       0.071,
+       0.162,
+       0.085,
+       0.067,
+       0.031,
+       0.051,
+       0.06,
+       0.053
+      ],
+      [
+       0.084,
+       0.123,
+       0.154,
+       0.143,
+       0.191,
+       0.06,
+       0.06,
+       0.08,
+       0.048,
+       0.056
+      ],
+      [
+       0.085,
+       0.142,
+       0.065,
+       0.26,
+       0.068,
+       0.096,
+       0.077,
+       0.085,
+       0.07,
+       0.052
+      ],
+      [
+       0.071,
+       0.097,
+       0.059,
+       0.066,
+       0.109,
+       0.07,
+       0.204,
+       0.15,
+       0.119,
+       0.054
+      ],
+      [
+       0.121,
+       0.089,
+       0.019,
+       0.116,
+       0.036,
+       0.192,
+       0.037,
+       0.236,
+       0.092,
+       0.062
+      ],
+      [
+       0.03,
+       0.104,
+       0.036,
+       0.117,
+       0.058,
+       0.117,
+       0.178,
+       0.096,
+       0.182,
+       0.082
+      ],
+      [
+       0.038,
+       0.086,
+       0.036,
+       0.076,
+       0.062,
+       0.088,
+       0.074,
+       0.195,
+       0.057,
+       0.286
+      ],
+      [
+       0.064,
+       0.073,
+       0.025,
+       0.086,
+       0.033,
+       0.053,
+       0.077,
+       0.085,
+       0.392,
+       0.115
+      ]
+     ],
+     [
+      [
+       0.164,
+       0.32,
+       0.029,
+       0.048,
+       0.026,
+       0.042,
+       0.304,
+       0.04,
+       0.015,
+       0.01
+      ],
+      [
+       0.108,
+       0.144,
+       0.421,
+       0.07,
+       0.036,
+       0.06,
+       0.024,
+       0.059,
+       0.041,
+       0.037
+      ],
+      [
+       0.058,
+       0.196,
+       0.106,
+       0.363,
+       0.066,
+       0.057,
+       0.04,
+       0.049,
+       0.037,
+       0.027
+      ],
+      [
+       0.054,
+       0.054,
+       0.112,
+       0.193,
+       0.411,
+       0.034,
+       0.017,
+       0.059,
+       0.024,
+       0.042
+      ],
+      [
+       0.116,
+       0.048,
+       0.085,
+       0.205,
+       0.201,
+       0.087,
+       0.061,
+       0.058,
+       0.063,
+       0.076
+      ],
+      [
+       0.083,
+       0.07,
+       0.062,
+       0.064,
+       0.04,
+       0.105,
+       0.365,
+       0.102,
+       0.085,
+       0.024
+      ],
+      [
+       0.236,
+       0.028,
+       0.02,
+       0.015,
+       0.019,
+       0.053,
+       0.217,
+       0.358,
+       0.028,
+       0.026
+      ],
+      [
+       0.036,
+       0.054,
+       0.058,
+       0.065,
+       0.034,
+       0.081,
+       0.077,
+       0.2,
+       0.328,
+       0.068
+      ],
+      [
+       0.019,
+       0.035,
+       0.038,
+       0.038,
+       0.033,
+       0.049,
+       0.035,
+       0.102,
+       0.202,
+       0.449
+      ],
+      [
+       0.029,
+       0.034,
+       0.046,
+       0.045,
+       0.054,
+       0.046,
+       0.023,
+       0.144,
+       0.349,
+       0.23
+      ]
+     ],
+     [
+      [
+       0.067,
+       0.277,
+       0.02,
+       0.221,
+       0.061,
+       0.136,
+       0.09,
+       0.059,
+       0.022,
+       0.047
+      ],
+      [
+       0.162,
+       0.123,
+       0.081,
+       0.191,
+       0.134,
+       0.157,
+       0.039,
+       0.057,
+       0.019,
+       0.037
+      ],
+      [
+       0.069,
+       0.393,
+       0.03,
+       0.256,
+       0.079,
+       0.076,
+       0.025,
+       0.044,
+       0.012,
+       0.016
+      ],
+      [
+       0.082,
+       0.148,
+       0.063,
+       0.156,
+       0.314,
+       0.087,
+       0.023,
+       0.049,
+       0.017,
+       0.061
+      ],
+      [
+       0.04,
+       0.053,
+       0.043,
+       0.545,
+       0.113,
+       0.064,
+       0.039,
+       0.053,
+       0.019,
+       0.03
+      ],
+      [
+       0.065,
+       0.222,
+       0.075,
+       0.109,
+       0.042,
+       0.12,
+       0.048,
+       0.195,
+       0.072,
+       0.053
+      ],
+      [
+       0.122,
+       0.05,
+       0.016,
+       0.139,
+       0.038,
+       0.176,
+       0.061,
+       0.239,
+       0.082,
+       0.076
+      ],
+      [
+       0.029,
+       0.068,
+       0.023,
+       0.098,
+       0.051,
+       0.193,
+       0.11,
+       0.085,
+       0.191,
+       0.151
+      ],
+      [
+       0.022,
+       0.024,
+       0.019,
+       0.047,
+       0.027,
+       0.102,
+       0.048,
+       0.306,
+       0.099,
+       0.306
+      ],
+      [
+       0.016,
+       0.037,
+       0.029,
+       0.072,
+       0.037,
+       0.065,
+       0.045,
+       0.229,
+       0.416,
+       0.055
+      ]
+     ],
+     [
+      [
+       0.025,
+       0.548,
+       0.011,
+       0.142,
+       0.026,
+       0.11,
+       0.014,
+       0.079,
+       0.023,
+       0.023
+      ],
+      [
+       0.115,
+       0.214,
+       0.087,
+       0.252,
+       0.034,
+       0.251,
+       0.008,
+       0.011,
+       0.014,
+       0.013
+      ],
+      [
+       0.026,
+       0.494,
+       0.009,
+       0.355,
+       0.017,
+       0.078,
+       0.003,
+       0.005,
+       0.003,
+       0.009
+      ],
+      [
+       0.02,
+       0.506,
+       0.127,
+       0.061,
+       0.076,
+       0.162,
+       0.007,
+       0.006,
+       0.012,
+       0.022
+      ],
+      [
+       0.015,
+       0.119,
+       0.017,
+       0.66,
+       0.078,
+       0.062,
+       0.006,
+       0.011,
+       0.012,
+       0.021
+      ],
+      [
+       0.024,
+       0.184,
+       0.007,
+       0.208,
+       0.017,
+       0.038,
+       0.055,
+       0.365,
+       0.074,
+       0.028
+      ],
+      [
+       0.014,
+       0.051,
+       0.002,
+       0.028,
+       0.006,
+       0.237,
+       0.028,
+       0.498,
+       0.082,
+       0.055
+      ],
+      [
+       0.015,
+       0.045,
+       0.003,
+       0.008,
+       0.012,
+       0.179,
+       0.207,
+       0.098,
+       0.292,
+       0.141
+      ],
+      [
+       0.006,
+       0.038,
+       0.002,
+       0.027,
+       0.008,
+       0.085,
+       0.036,
+       0.468,
+       0.051,
+       0.279
+      ],
+      [
+       0.008,
+       0.061,
+       0.005,
+       0.028,
+       0.008,
+       0.042,
+       0.031,
+       0.216,
+       0.554,
+       0.048
+      ]
+     ],
+     [
+      [
+       0.159,
+       0.111,
+       0.02,
+       0.076,
+       0.057,
+       0.077,
+       0.133,
+       0.22,
+       0.069,
+       0.079
+      ],
+      [
+       0.063,
+       0.41,
+       0.106,
+       0.109,
+       0.054,
+       0.054,
+       0.026,
+       0.121,
+       0.031,
+       0.026
+      ],
+      [
+       0.074,
+       0.306,
+       0.122,
+       0.202,
+       0.074,
+       0.036,
+       0.046,
+       0.074,
+       0.02,
+       0.046
+      ],
+      [
+       0.042,
+       0.155,
+       0.063,
+       0.2,
+       0.312,
+       0.043,
+       0.017,
+       0.074,
+       0.032,
+       0.062
+      ],
+      [
+       0.026,
+       0.082,
+       0.031,
+       0.3,
+       0.219,
+       0.039,
+       0.024,
+       0.087,
+       0.046,
+       0.147
+      ],
+      [
+       0.06,
+       0.164,
+       0.051,
+       0.094,
+       0.054,
+       0.067,
+       0.032,
+       0.304,
+       0.112,
+       0.062
+      ],
+      [
+       0.087,
+       0.054,
+       0.025,
+       0.032,
+       0.046,
+       0.068,
+       0.105,
+       0.41,
+       0.1,
+       0.073
+      ],
+      [
+       0.014,
+       0.08,
+       0.024,
+       0.035,
+       0.03,
+       0.061,
+       0.054,
+       0.415,
+       0.18,
+       0.106
+      ],
+      [
+       0.011,
+       0.077,
+       0.015,
+       0.041,
+       0.027,
+       0.043,
+       0.018,
+       0.38,
+       0.207,
+       0.182
+      ],
+      [
+       0.018,
+       0.044,
+       0.014,
+       0.058,
+       0.052,
+       0.04,
+       0.034,
+       0.382,
+       0.144,
+       0.214
+      ]
+     ],
+     [
+      [
+       0.155,
+       0.021,
+       0.027,
+       0.08,
+       0.085,
+       0.156,
+       0.132,
+       0.134,
+       0.132,
+       0.077
+      ],
+      [
+       0.069,
+       0.341,
+       0.121,
+       0.157,
+       0.057,
+       0.178,
+       0.027,
+       0.015,
+       0.018,
+       0.019
+      ],
+      [
+       0.098,
+       0.128,
+       0.246,
+       0.178,
+       0.089,
+       0.159,
+       0.045,
+       0.016,
+       0.018,
+       0.023
+      ],
+      [
+       0.041,
+       0.058,
+       0.053,
+       0.282,
+       0.154,
+       0.201,
+       0.036,
+       0.08,
+       0.036,
+       0.059
+      ],
+      [
+       0.074,
+       0.015,
+       0.031,
+       0.154,
+       0.271,
+       0.097,
+       0.073,
+       0.092,
+       0.078,
+       0.114
+      ],
+      [
+       0.064,
+       0.058,
+       0.043,
+       0.097,
+       0.07,
+       0.291,
+       0.085,
+       0.131,
+       0.086,
+       0.076
+      ],
+      [
+       0.079,
+       0.007,
+       0.014,
+       0.047,
+       0.055,
+       0.125,
+       0.153,
+       0.262,
+       0.171,
+       0.088
+      ],
+      [
+       0.025,
+       0.003,
+       0.005,
+       0.036,
+       0.026,
+       0.073,
+       0.069,
+       0.492,
+       0.177,
+       0.092
+      ],
+      [
+       0.037,
+       0.004,
+       0.006,
+       0.033,
+       0.038,
+       0.067,
+       0.081,
+       0.323,
+       0.281,
+       0.132
+      ],
+      [
+       0.038,
+       0.006,
+       0.009,
+       0.047,
+       0.066,
+       0.087,
+       0.067,
+       0.27,
+       0.206,
+       0.204
+      ]
+     ]
+    ]
+   },
+   {
+    "words": [
+     "i",
+     "expected",
+     "to",
+     "love",
+     "it",
+     "but",
+     "i",
+     "hated",
+     "every",
+     "minute"
+    ],
+    "layers": [
+     [
+      [
+       0.05,
+       0.306,
+       0.066,
+       0.113,
+       0.054,
+       0.039,
+       0.119,
+       0.137,
+       0.052,
+       0.064
+      ],
+      [
+       0.198,
+       0.095,
+       0.169,
+       0.126,
+       0.064,
+       0.059,
+       0.038,
+       0.106,
+       0.065,
+       0.08
+      ],
+      [
+       0.062,
+       0.358,
+       0.073,
+       0.166,
+       0.084,
+       0.068,
+       0.031,
+       0.045,
+       0.06,
+       0.053
+      ],
+      [
+       0.077,
+       0.146,
+       0.183,
+       0.111,
+       0.171,
+       0.055,
+       0.057,
+       0.092,
+       0.047,
+       0.06
+      ],
+      [
+       0.085,
+       0.141,
+       0.065,
+       0.272,
+       0.068,
+       0.098,
+       0.077,
+       0.075,
+       0.07,
+       0.05
+      ],
+      [
+       0.072,
+       0.099,
+       0.06,
+       0.073,
+       0.111,
+       0.073,
+       0.209,
+       0.12,
+       0.126,
+       0.057
+      ],
+      [
+       0.121,
+       0.088,
+       0.019,
+       0.071,
+       0.037,
+       0.195,
+       0.037,
+       0.276,
+       0.095,
+       0.062
+      ],
+      [
+       0.041,
+       0.096,
+       0.034,
+       0.078,
+       0.073,
+       0.105,
+       0.145,
+       0.14,
+       0.184,
+       0.104
+      ],
+      [
+       0.037,
+       0.085,
+       0.036,
+       0.045,
+       0.061,
+       0.086,
+       0.072,
+       0.241,
+       0.056,
+       0.281
+      ],
+      [
+       0.062,
+       0.069,
+       0.024,
+       0.083,
+       0.032,
+       0.052,
+       0.076,
+       0.102,
+       0.386,
+       0.112
+      ]
+     ],
+     [
+      [
+       0.145,
+       0.317,
+       0.026,
+       0.067,
+       0.019,
+       0.038,
+       0.313,
+       0.051,
+       0.014,
+       0.011
+      ],
+      [
+       0.103,
+       0.145,
+       0.415,
+       0.107,
+       0.03,
+       0.059,
+       0.023,
+       0.046,
+       0.04,
+       0.033
+      ],
+      [
+       0.057,
+       0.18,
+       0.101,
+       0.406,
+       0.057,
+       0.052,
+       0.038,
+       0.045,
+       0.037,
+       0.029
+      ],
+      [
+       0.052,
+       0.073,
+       0.108,
+       0.209,
+       0.382,
+       0.044,
+       0.028,
+       0.044,
+       0.024,
+       0.039
+      ],
+      [
+       0.1,
+       0.044,
+       0.09,
+       0.238,
+       0.201,
+       0.079,
+       0.052,
+       0.052,
+       0.061,
+       0.081
+      ],
+      [
+       0.076,
+       0.067,
+       0.055,
+       0.065,
+       0.034,
+       0.103,
+       0.363,
+       0.133,
+       0.082,
+       0.023
+      ],
+      [
+       0.223,
+       0.031,
+       0.019,
+       0.026,
+       0.015,
+       0.058,
+       0.234,
+       0.337,
+       0.031,
+       0.026
+      ],
+      [
+       0.031,
+       0.071,
+       0.065,
+       0.058,
+       0.038,
+       0.073,
+       0.06,
+       0.182,
+       0.361,
+       0.061
+      ],
+      [
+       0.018,
+       0.034,
+       0.035,
+       0.044,
+       0.031,
+       0.049,
+       0.038,
+       0.1,
+       0.198,
+       0.452
+      ],
+      [
+       0.028,
+       0.034,
+       0.048,
+       0.088,
+       0.053,
+       0.049,
+       0.024,
+       0.089,
+       0.354,
+       0.233
+      ]
+     ],
+     [
+      [
+       0.062,
+       0.28,
+       0.019,
+       0.166,
+       0.052,
+       0.148,
+       0.093,
+       0.111,
+       0.024,
+       0.045
+      ],
+      [
+       0.159,
+       0.135,
+       0.083,
+       0.162,
+       0.127,
+       0.153,
+       0.037,
+       0.089,
+       0.019,
+       0.036
+      ],
+      [
+       0.071,
+       0.408,
+       0.033,
+       0.236,
+       0.086,
+       0.068,
+       0.024,
+       0.046,
+       0.012,
+       0.016
+      ],
+      [
+       0.062,
+       0.169,
+       0.081,
+       0.121,
+       0.326,
+       0.077,
+       0.018,
+       0.065,
+       0.02,
+       0.06
+      ],
+      [
+       0.041,
+       0.064,
+       0.055,
+       0.467,
+       0.147,
+       0.064,
+       0.037,
+       0.068,
+       0.021,
+       0.036
+      ],
+      [
+       0.071,
+       0.238,
+       0.055,
+       0.064,
+       0.033,
+       0.13,
+       0.046,
+       0.239,
+       0.071,
+       0.053
+      ],
+      [
+       0.134,
+       0.048,
+       0.015,
+       0.08,
+       0.038,
+       0.179,
+       0.06,
+       0.274,
+       0.094,
+       0.077
+      ],
+      [
+       0.037,
+       0.07,
+       0.029,
+       0.086,
+       0.061,
+       0.23,
+       0.081,
+       0.125,
+       0.159,
+       0.121
+      ],
+      [
+       0.016,
+       0.019,
+       0.017,
+       0.029,
+       0.027,
+       0.087,
+       0.048,
+       0.366,
+       0.103,
+       0.288
+      ],
+      [
+       0.016,
+       0.042,
+       0.032,
+       0.07,
+       0.043,
+       0.064,
+       0.049,
+       0.2,
+       0.429,
+       0.056
+      ]
+     ],
+     [
+      [
+       0.026,
+       0.539,
+       0.01,
+       0.138,
+       0.041,
+       0.119,
+       0.012,
+       0.076,
+       0.018,
+       0.021
+      ],
+      [
+       0.131,
+       0.244,
+       0.079,
+       0.205,
+       0.049,
+       0.251,
+       0.007,
+       0.013,
+       0.01,
+       0.013
+      ],
+      [
+       0.029,
+       0.495,
+       0.008,
+       0.337,
+       0.026,
+       0.081,
+       0.003,
+       0.007,
+       0.003,
+       0.01
+      ],
+      [
+       0.031,
+       0.491,
+       0.125,
+       0.064,
+       0.147,
+       0.088,
+       0.009,
+       0.01,
+       0.014,
+       0.021
+      ],
+      [
+       0.017,
+       0.113,
+       0.011,
+       0.66,
+       0.095,
+       0.049,
+       0.005,
+       0.012,
+       0.011,
+       0.026
+      ],
+      [
+       0.032,
+       0.202,
+       0.007,
+       0.127,
+       0.027,
+       0.049,
+       0.058,
+       0.415,
+       0.06,
+       0.023
+      ],
+      [
+       0.012,
+       0.045,
+       0.001,
+       0.023,
+       0.01,
+       0.249,
+       0.024,
+       0.517,
+       0.064,
+       0.054
+      ],
+      [
+       0.018,
+       0.038,
+       0.002,
+       0.007,
+       0.016,
+       0.235,
+       0.132,
+       0.13,
+       0.286,
+       0.134
+      ],
+      [
+       0.006,
+       0.034,
+       0.002,
+       0.02,
+       0.009,
+       0.083,
+       0.035,
+       0.46,
+       0.052,
+       0.299
+      ],
+      [
+       0.009,
+       0.059,
+       0.005,
+       0.025,
+       0.009,
+       0.033,
+       0.029,
+       0.243,
+       0.536,
+       0.053
+      ]
+     ],
+     [
+      [
+       0.143,
+       0.107,
+       0.023,
+       0.119,
+       0.067,
+       0.065,
+       0.16,
+       0.167,
+       0.059,
+       0.091
+      ],
+      [
+       0.062,
+       0.377,
+       0.076,
+       0.174,
+       0.074,
+       0.078,
+       0.021,
+       0.057,
+       0.038,
+       0.043
+      ],
+      [
+       0.079,
+       0.27,
+       0.101,
+       0.22,
+       0.083,
+       0.059,
+       0.041,
+       0.06,
+       0.021,
+       0.067
+      ],
+      [
+       0.035,
+       0.185,
+       0.045,
+       0.185,
+       0.304,
+       0.073,
+       0.014,
+       0.068,
+       0.039,
+       0.053
+      ],
+      [
+       0.027,
+       0.07,
+       0.022,
+       0.262,
+       0.211,
+       0.036,
+       0.02,
+       0.151,
+       0.05,
+       0.152
+      ],
+      [
+       0.076,
+       0.151,
+       0.043,
+       0.121,
+       0.062,
+       0.059,
+       0.042,
+       0.29,
+       0.086,
+       0.071
+      ],
+      [
+       0.133,
+       0.048,
+       0.019,
+       0.057,
+       0.049,
+       0.058,
+       0.112,
+       0.342,
+       0.093,
+       0.089
+      ],
+      [
+       0.036,
+       0.044,
+       0.014,
+       0.057,
+       0.049,
+       0.07,
+       0.082,
+       0.325,
+       0.153,
+       0.17
+      ],
+      [
+       0.014,
+       0.121,
+       0.016,
+       0.06,
+       0.03,
+       0.033,
+       0.016,
+       0.361,
+       0.161,
+       0.188
+      ],
+      [
+       0.02,
+       0.074,
+       0.017,
+       0.064,
+       0.06,
+       0.028,
+       0.035,
+       0.376,
+       0.14,
+       0.186
+      ]
+     ],
+     [
+      [
+       0.134,
+       0.035,
+       0.032,
+       0.061,
+       0.088,
+       0.106,
+       0.178,
+       0.206,
+       0.106,
+       0.053
+      ],
+      [
+       0.112,
+       0.182,
+       0.059,
+       0.101,
+       0.09,
+       0.098,
+       0.097,
+       0.118,
+       0.071,
+       0.07
+      ],
+      [
+       0.128,
+       0.082,
+       0.115,
+       0.144,
+       0.168,
+       0.079,
+       0.113,
+       0.078,
+       0.039,
+       0.053
+      ],
+      [
+       0.065,
+       0.047,
+       0.051,
+       0.261,
+       0.224,
+       0.062,
+       0.056,
+       0.147,
+       0.036,
+       0.053
+      ],
+      [
+       0.07,
+       0.017,
+       0.031,
+       0.107,
+       0.413,
+       0.053,
+       0.076,
+       0.117,
+       0.054,
+       0.063
+      ],
+      [
+       0.051,
+       0.171,
+       0.06,
+       0.081,
+       0.074,
+       0.174,
+       0.069,
+       0.175,
+       0.084,
+       0.061
+      ],
+      [
+       0.114,
+       0.031,
+       0.033,
+       0.043,
+       0.067,
+       0.103,
+       0.201,
+       0.248,
+       0.11,
+       0.05
+      ],
+      [
+       0.044,
+       0.02,
+       0.024,
+       0.038,
+       0.051,
+       0.092,
+       0.079,
+       0.464,
+       0.127,
+       0.062
+      ],
+      [
+       0.055,
+       0.02,
+       0.021,
+       0.034,
+       0.063,
+       0.061,
+       0.086,
+       0.232,
+       0.289,
+       0.138
+      ],
+      [
+       0.051,
+       0.026,
+       0.025,
+       0.053,
+       0.112,
+       0.065,
+       0.065,
+       0.199,
+       0.209,
+       0.196
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "swap": [
+  {
+   "text": "I expected to hate it, but I loved every minute.",
+   "logreg": 0.7151,
+   "bert": 0.9967
+  },
+  {
+   "text": "I expected to love it, but I hated every minute.",
+   "logreg": 0.5886,
+   "bert": 0.023
+  }
+ ],
+ "metrics": {
+  "Logistic Regression": {
+   "accuracy": 0.9047,
+   "precision_negative": 0.9141,
+   "recall_negative": 0.8934,
+   "f1_negative": 0.9036,
+   "precision_positive": 0.8958,
+   "recall_positive": 0.916,
+   "f1_positive": 0.9058,
+   "macro_f1": 0.9047,
+   "confusion": [
+    4467,
+    533,
+    420,
+    4580
+   ]
+  },
+  "DistilBERT": {
+   "accuracy": 0.9244,
+   "precision_negative": 0.9222,
+   "recall_negative": 0.927,
+   "f1_negative": 0.9246,
+   "precision_positive": 0.9266,
+   "recall_positive": 0.9218,
+   "f1_positive": 0.9242,
+   "macro_f1": 0.9244,
+   "confusion": [
+    4635,
+    365,
+    391,
+    4609
+   ]
+  }
+ },
+ "head_to_head": {
+  "both": 8645,
+  "only_logreg": 402,
+  "only_bert": 599,
+  "neither": 354
+ },
+ "lime": {
+  "words": [
+   "The",
+   "acting",
+   "was",
+   "absolutely",
+   "terrible",
+   "and",
+   "the",
+   "plot",
+   "made",
+   "no",
+   "sense,",
+   "but",
+   "the",
+   "visual",
+   "effects",
+   "were",
+   "outstanding."
+  ],
+  "trials": [
+   {
+    "kept": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "positive": {
+     "Logistic Regression": 0.396,
+     "DistilBERT": 0.266
+    }
+   },
+   {
+    "kept": [
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true,
+     true,
+     false
+    ],
+    "positive": {
+     "Logistic Regression": 0.108,
+     "DistilBERT": 0.008
+    }
+   },
+   {
+    "kept": [
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     false,
+     true
+    ],
+    "positive": {
+     "Logistic Regression": 0.047,
+     "DistilBERT": 0.003
+    }
+   },
+   {
+    "kept": [
+     true,
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "positive": {
+     "Logistic Regression": 0.05,
+     "DistilBERT": 0.012
+    }
+   },
+   {
+    "kept": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "positive": {
+     "Logistic Regression": 0.206,
+     "DistilBERT": 0.677
+    }
+   },
+   {
+    "kept": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "positive": {
+     "Logistic Regression": 0.146,
+     "DistilBERT": 0.02
+    }
+   },
+   {
+    "kept": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "positive": {
+     "Logistic Regression": 0.086,
+     "DistilBERT": 0.004
+    }
+   },
+   {
+    "kept": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "positive": {
+     "Logistic Regression": 0.071,
+     "DistilBERT": 0.003
+    }
+   }
+  ]
+ },
+ "agreement": {
+  "Logistic Regression": {
+   "5": 0.529,
+   "10": 0.574
+  },
+  "DistilBERT": {
+   "5": 0.281,
+   "10": 0.313
+  }
+ },
+ "faithfulness": {
+  "Logistic Regression": {
+   "LIME": {
+    "deletion": 0.241,
+    "sufficiency": -0.193
+   },
+   "Random": {
+    "deletion": 0.007,
+    "sufficiency": 0.217
+   },
+   "SHAP": {
+    "deletion": 0.199,
+    "sufficiency": -0.174
+   }
+  },
+  "DistilBERT": {
+   "LIME": {
+    "deletion": 0.398,
+    "sufficiency": 0.001
+   },
+   "Random": {
+    "deletion": 0.004,
+    "sufficiency": 0.39
+   },
+   "SHAP": {
+    "deletion": 0.223,
+    "sufficiency": 0.011
+   }
+  }
+ },
+ "examples": [
+  {
+   "text": "The acting was absolutely terrible and the plot made no sense, but the visual effects were outstanding.",
+   "note": "Good and bad words in one sentence",
+   "label": null,
+   "models": {
+    "Logistic Regression": {
+     "positive": 0.0579,
+     "LIME": {
+      "terrible": -0.1709,
+      "no": -0.0984,
+      "outstanding": 0.082,
+      "plot": -0.0517,
+      "acting": -0.0478,
+      "and": 0.0328,
+      "visual": 0.032,
+      "sense": -0.0261,
+      "effects": -0.0211,
+      "was": -0.0188,
+      "made": -0.0126,
+      "the": -0.0173,
+      "absolutely": 0.0074,
+      "were": -0.0019,
+      "but": 0.0006
+     },
+     "SHAP": {
+      "absolutely": -0.0841,
+      "terrible": -1.0271,
+      "acting": -0.335,
+      "was": -0.0818,
+      "and": -0.1012,
+      "the": -0.1054,
+      "but": -0.0453,
+      "effects": -0.1998,
+      "were": -0.0941,
+      "made": -0.1655,
+      "no": -0.6093,
+      "sense": -0.2022,
+      "outstanding": 0.4254,
+      "plot": -0.3736,
+      "visual": 0.1489
+     }
+    },
+    "DistilBERT": {
+     "positive": 0.0038,
+     "LIME": {
+      "terrible": -0.5492,
+      "outstanding": 0.233,
+      "no": -0.2267,
+      "acting": -0.0553,
+      "and": -0.0453,
+      "effects": -0.0414,
+      "made": -0.0236,
+      "sense": 0.0165,
+      "the": 0.0094,
+      "visual": 0.0081,
+      "were": 0.0078,
+      "absolutely": -0.0063,
+      "plot": -0.0057,
+      "was": -0.004,
+      "but": 0.0015
+     },
+     "SHAP": {
+      "the": 0.0613,
+      "acting": -0.0115,
+      "was": -0.0162,
+      "absolutely": 0.1259,
+      "terrible": -0.4957,
+      "and": 0.0047,
+      "plot": -0.0238,
+      "made": -0.0236,
+      "no": -0.2298,
+      "sense": -0.0593,
+      "but": -0.0841,
+      "visual": 0.035,
+      "effects": -0.0351,
+      "were": -0.0134,
+      "outstanding": 0.2899
+     }
+    }
+   }
+  },
+  {
+   "text": "I expected to love it, but I hated every minute.",
+   "note": "Swap two words and the meaning flips",
+   "label": null,
+   "models": {
+    "Logistic Regression": {
+     "positive": 0.5886,
+     "LIME": {
+      "love": 0.2522,
+      "hated": -0.1404,
+      "it": 0.1269,
+      "minute": -0.055,
+      "to": -0.0523,
+      "expected": -0.0247,
+      "but": -0.0231,
+      "every": 0.0074,
+      "i": 0.0047
+     },
+     "SHAP": {
+      "but": -0.0788,
+      "hated": -0.3286,
+      "every": 0.0214,
+      "minute": -0.1545,
+      "expected": -0.0724,
+      "to": -0.0449,
+      "it": 0.2604,
+      "love": 0.7604
+     }
+    },
+    "DistilBERT": {
+     "positive": 0.023,
+     "LIME": {
+      "hated": -0.5649,
+      "expected": -0.2418,
+      "but": -0.2189,
+      "love": 0.2101,
+      "every": 0.1012,
+      "it": 0.0787,
+      "minute": 0.0058,
+      "i": 0.0032,
+      "to": -0.0028
+     },
+     "SHAP": {
+      "i": 0.0076,
+      "expected": -0.0908,
+      "to": -0.0525,
+      "love": 0.3339,
+      "it": 0.0412,
+      "but": -0.2841,
+      "hated": -0.4393,
+      "every": 0.0739,
+      "minute": -0.0397
+     }
+    }
+   }
+  },
+  {
+   "text": "As interesting as a sheet of cardboard, this dispensable period piece has little going for it. It's overly wordy and fails spectacularly to evoke the tension and fear that the real-life characters must have felt as they dodged the French Revolution's fickle hand of justice. Eric Rohmer at 82? It shows.",
+   "note": "Sarcasm, from the real test set",
+   "label": 0,
+   "models": {
+    "Logistic Regression": {
+     "positive": 0.5218,
+     "LIME": {
+      "fails": -0.1168,
+      "it": 0.091,
+      "life": 0.0572,
+      "and": 0.0571,
+      "shows": 0.0544,
+      "interesting": -0.0382,
+      "as": 0.0362,
+      "justice": 0.034,
+      "cardboard": -0.0338,
+      "for": -0.0295,
+      "going": -0.0278,
+      "have": -0.0272,
+      "this": -0.0259,
+      "real": 0.0236,
+      "overly": -0.0214,
+      "the": 0.0206,
+      "piece": -0.0188,
+      "evoke": -0.0185,
+      "rohmer": -0.0161
+     },
+     "SHAP": {
+      "and": -0.0726,
+      "fails": -0.3107,
+      "fear": 0.0329,
+      "as": 0.101,
+      "interesting": -0.1137,
+      "sheet": 0.0036,
+      "they": -0.0149,
+      "at": -0.0214,
+      "it": 0.1523,
+      "cardboard": -0.1042,
+      "characters": -0.0156,
+      "must": 0.0286,
+      "dispensable": -0.0016,
+      "dodged": -0.0019,
+      "the": -0.0027,
+      "eric": 0.0281,
+      "rohmer": -0.0531,
+      "evoke": -0.0242,
+      "spectacularly": -0.0077,
+      "that": -0.0195,
+      "felt": -0.0451,
+      "fickle": 0.0013,
+      "for": -0.0543,
+      "french": 0.0498,
+      "revolution": 0.0186,
+      "going": -0.0685,
+      "hand": -0.0552,
+      "of": 0.0131,
+      "has": -0.0017,
+      "little": 0.001,
+      "have": -0.0695,
+      "overly": -0.0566,
+      "shows": 0.1524,
+      "justice": 0.0985,
+      "life": 0.1456,
+      "wordy": -0.0164,
+      "period": 0.0329,
+      "piece": -0.0337,
+      "real": 0.0751,
+      "tension": 0.0405,
+      "this": 0.0197,
+      "to": 0.0493
+     }
+    },
+    "DistilBERT": {
+     "positive": 0.0031,
+     "LIME": {
+      "fails": -0.2348,
+      "overly": -0.1376,
+      "little": -0.1244,
+      "dispensable": -0.0674,
+      "and": 0.0651,
+      "spectacularly": 0.0593,
+      "cardboard": -0.0577,
+      "tension": 0.0576,
+      "evoke": 0.0446,
+      "characters": -0.043,
+      "fickle": -0.0387,
+      "shows": 0.0361,
+      "felt": 0.0322,
+      "french": 0.0312,
+      "real": 0.0308,
+      "sheet": -0.0299,
+      "fear": 0.0263,
+      "has": -0.0204,
+      "this": -0.0179,
+      "to": -0.017
+     },
+     "SHAP": {
+      "as": -0.0207,
+      "interesting": 0.023,
+      "a": -0.0031,
+      "sheet": -0.0104,
+      "of": -0.0188,
+      "cardboard": -0.0512,
+      "this": -0.0326,
+      "dispensable": -0.0437,
+      "period": 0.0151,
+      "piece": -0.0015,
+      "has": 0.0123,
+      "little": -0.052,
+      "going": -0.0258,
+      "for": 0.0117,
+      "it": 0.0216,
+      "s": 0.0062,
+      "overly": -0.0563,
+      "wordy": -0.0161,
+      "and": 0.0333,
+      "fails": -0.3822,
+      "spectacularly": 0.0837,
+      "to": -0.0142,
+      "evoke": 0.0291,
+      "the": 0.0409,
+      "tension": 0.0751,
+      "fear": -0.0205,
+      "that": -0.0198,
+      "real": 0.0167,
+      "life": 0.0114,
+      "characters": -0.0203,
+      "must": -0.0179,
+      "have": 0.0026,
+      "felt": -0.0003,
+      "they": 0.0179,
+      "dodged": 0.0073,
+      "french": 0.0078,
+      "revolution": 0.0289,
+      "fickle": -0.12,
+      "hand": 0.0008,
+      "justice": 0.0162,
+      "eric": -0.0021,
+      "rohmer": -0.0028,
+      "at": 0.0038,
+      "shows": 0.0166
+     }
+    }
+   }
+  },
+  {
+   "text": "Nothing about this film disappointed me.",
+   "note": "Both models get this one wrong",
+   "label": 1,
+   "models": {
+    "Logistic Regression": {
+     "positive": 0.1212,
+     "LIME": {
+      "nothing": -0.2194,
+      "disappointed": -0.0591,
+      "film": 0.0589,
+      "me": 0.0565,
+      "this": -0.0385,
+      "about": -0.0327
+     },
+     "SHAP": {
+      "about": -0.1756,
+      "this": -0.1564,
+      "disappointed": -0.5339,
+      "me": 0.0572,
+      "film": 0.0701,
+      "nothing": -1.1451
+     }
+    },
+    "DistilBERT": {
+     "positive": 0.0271,
+     "LIME": {
+      "disappointed": -0.2436,
+      "nothing": -0.2326,
+      "film": -0.0884,
+      "this": -0.0679,
+      "me": -0.0375,
+      "about": -0.0365
+     },
+     "SHAP": {
+      "nothing": -0.2509,
+      "about": 0.012,
+      "this": -0.0047,
+      "film": 0.0115,
+      "disappointed": -0.2094,
+      "me": 0.0012
+     }
+    }
+   }
+  }
+ ]
+}

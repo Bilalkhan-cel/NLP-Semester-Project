@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every word has a weight: explaining movie review predictions</title>
+<meta name="description" content="Two models judge 50,000 movie reviews and show which words decided each answer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc42e'/%3E%3Cpath d='M12 11a4 4 0 0 1 8 0M8 11h16l3 15H5z' fill='%231b1740' stroke='%231b1740' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/fonts.css">
+<link rel="stylesheet" href="static/scale.css">
+<script type="module" src="static/scale.js"></script>
+</head>
+
+
+<body>
+<header class="top">
+  <nav aria-label="Sections">
+    <a href="#why">Why</a><a href="#clean">Cleaning</a><a href="#words">TF-IDF</a><a href="#logreg">Logistic Regression</a><a href="#bert">DistilBERT</a><a href="#compare">Comparison</a><a href="#reasons">LIME and SHAP</a><a href="#proof">Test</a><a href="#try" class="go">Weigh a review</a><i class="marker" aria-hidden="true"></i>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Every word has a weight.</h1>
+  <p class="lead">We built two models that read a movie review and decide if it is positive or negative. Then we made them show which words tipped the scale.</p>
+  <div class="scale" id="hero-scale"></div>
+  <p class="sentence" id="hero-words" aria-label="Sample review. Press a word to take it off the scale."></p>
+  <p class="hint"><span id="hero-hint">Press a word to take its weight off the scale.</span> <button type="button" id="hero-reset" hidden>Put every word back</button></p>
+</section>
+
+<section class="why night" id="why">
+  <div class="why-text">
+    <h2>Why it matters</h2>
+    <p class="claim">An answer without a reason is hard to trust.</p>
+    <p>Most sentiment models only give you the answer. You cannot see if the model read the review well or just got lucky.</p>
+    <p>Our project opens the model up. Every prediction comes with its reasons, from two separate methods. Then we test if those reasons are true.</p>
+  </div>
+  <div class="versus" aria-label="The same prediction, without and with reasons">
+    <figure>
+      <figcaption>What most models tell you</figcaption>
+      <p class="bare">Negative</p>
+    </figure>
+    <figure>
+      <figcaption>What ours tells you</figcaption>
+      <p class="marked" id="why-marked">The acting was absolutely terrible and the plot made no sense, but the visual effects were outstanding.</p>
+    </figure>
+  </div>
+  <dl class="receipt">
+    <div><dt>Movie reviews from IMDB</dt><dd>50,000</dd></div>
+    <div><dt>Used for learning</dt><dd>40,000</dd></div>
+    <div><dt>Kept aside for testing</dt><dd>10,000</dd></div>
+    <div><dt>Models: one simple, one deep</dt><dd>2</dd></div>
+    <div><dt>Ways to explain a prediction</dt><dd>2</dd></div>
+    <div class="sum"><dt>Best accuracy</dt><dd>92.44%</dd></div>
+  </dl>
+</section>
+
+<section class="clean" id="clean">
+  <h2>Text cleaning</h2>
+  <p class="claim">First, wash the text.</p>
+  <p>Real reviews are messy. Before the simple model reads them, we remove everything that is not a word. Half the reviews are positive and half are negative, so guessing gives only 50%.</p>
+  <div class="steps" role="group" aria-label="Cleaning steps" id="clean-steps"></div>
+  <p class="washed" id="clean-text">Anyone who gives this movie less than 8 needs to step outside &amp; puff a couple. Great story.&lt;br /&gt;&lt;br /&gt;Reality is for people who can&#39;t handle drugs.</p>
+  <button type="button" class="again" id="clean-again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><span>Play again</span></button>
+</section>
+
+<section class="words sky" id="words">
+  <h2>TF-IDF</h2>
+  <p class="claim">Rare words weigh more.</p>
+  <p>A computer needs numbers, not words. TF-IDF gives a word a high number when it appears in this review but in few others. “The” is in almost every review, so it says nothing. “Cardboard” is rare, so it stands out.</p>
+  <div class="formula" id="formula">
+    <div><b>TF</b><span>How often the word is in this review</span></div>
+    <svg viewBox="0 0 24 24" role="img" aria-label="times"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    <div><b>IDF</b><span>How rare the word is in all reviews</span></div>
+    <svg viewBox="0 0 24 24" role="img" aria-label="equals"><path d="M4 8h16M4 16h16"/></svg>
+    <div class="answer"><b>TF-IDF</b><span>How much the word weighs here</span></div>
+  </div>
+  <h3 class="ask">How rare is each word? Press one to see.</h3>
+  <div class="found">
+    <div class="hundred" id="hundred" aria-hidden="true"></div>
+    <p id="found-text"></p>
+  </div>
+  <div class="shelf" id="shelf" role="group" aria-label="Words and their rarity score">
+    <button type="button" class="iron" style="--h:1.01;--i:0" aria-label="the, rarity 1.01"><b>1.01</b><span>the</span></button><button type="button" class="iron" style="--h:1.04;--i:1" aria-label="and, rarity 1.04"><b>1.04</b><span>and</span></button><button type="button" class="iron" style="--h:1.49;--i:2" aria-label="movie, rarity 1.49"><b>1.49</b><span>movie</span></button><button type="button" class="iron" style="--h:2.62;--i:3" aria-label="plot, rarity 2.62"><b>2.62</b><span>plot</span></button><button type="button" class="iron" style="--h:2.54;--i:4" aria-label="acting, rarity 2.54"><b>2.54</b><span>acting</span></button><button type="button" class="iron" style="--h:3.92;--i:5" aria-label="terrible, rarity 3.92"><b>3.92</b><span>terrible</span></button><button type="button" class="iron" style="--h:5.17;--i:6" aria-label="outstanding, rarity 5.17"><b>5.17</b><span>outstanding</span></button><button type="button" class="iron" style="--h:6.39;--i:7" aria-label="cardboard, rarity 6.39"><b>6.39</b><span>cardboard</span></button>
+  </div>
+  <p class="note">Rarity score (IDF) learned from 40,000 reviews. We count single words and pairs of words: 2,093,256 in total.</p>
+</section>
+
+<section class="logreg" id="logreg">
+  <h2>Logistic Regression</h2>
+  <p class="claim">It learns how hard each word pushes.</p>
+  <p>During training the model gives every word a weight. Below zero pushes to negative, above zero pushes to positive. These are the strongest ones it learned.</p>
+  <div class="racks" id="racks">
+    
+    <div class="rack negative">
+      <h3>Pushes to negative</h3>
+      <ol><li style="--w:1.0;--i:0"><span>bad</span><b>−10.6</b></li><li style="--w:0.8618732261116366;--i:1"><span>worst</span><b>−9.1</b></li><li style="--w:0.718070009460738;--i:2"><span>awful</span><b>−7.6</b></li><li style="--w:0.6631977294228949;--i:3"><span>boring</span><b>−7.0</b></li><li style="--w:0.6281929990539261;--i:4"><span>poor</span><b>−6.6</b></li><li style="--w:0.6064333017975402;--i:5"><span>terrible</span><b>−6.4</b></li><li style="--w:0.5884578997161778;--i:6"><span>waste</span><b>−6.2</b></li><li style="--w:0.5827814569536424;--i:7"><span>nothing</span><b>−6.2</b></li><li style="--w:0.5023651844843897;--i:8"><span>no</span><b>−5.3</b></li><li style="--w:0.48155156102175967;--i:9"><span>worse</span><b>−5.1</b></li></ol>
+    </div>
+    
+    <div class="rack positive">
+      <h3>Pushes to positive</h3>
+      <ol><li style="--w:0.9517502365184485;--i:0"><span>great</span><b>+10.1</b></li><li style="--w:0.6594134342478712;--i:1"><span>excellent</span><b>+7.0</b></li><li style="--w:0.510879848628193;--i:2"><span>best</span><b>+5.4</b></li><li style="--w:0.509933774834437;--i:3"><span>wonderful</span><b>+5.4</b></li><li style="--w:0.5070955534531694;--i:4"><span>and</span><b>+5.4</b></li><li style="--w:0.49952696310312206;--i:5"><span>perfect</span><b>+5.3</b></li><li style="--w:0.4437086092715232;--i:6"><span>amazing</span><b>+4.7</b></li><li style="--w:0.4380321665089877;--i:7"><span>love</span><b>+4.6</b></li><li style="--w:0.43424787133396403;--i:8"><span>fun</span><b>+4.6</b></li><li style="--w:0.4200567644276254;--i:9"><span>well</span><b>+4.4</b></li></ol>
+    </div>
+    
+  </div>
+  <div class="adding">
+    <div>
+      <h3>Then it simply adds them up</h3>
+      <p>Each step is the word’s TF-IDF score times its learned weight. The final total becomes a percentage: <strong>94.2% negative</strong>.</p>
+      <p>This is why we chose it as our first model. It is fast, strong, and you can check its sum by hand.</p>
+      <figure class="curve"><svg id="curve" viewBox="0 0 420 250" role="img" aria-label="S-shaped curve that turns the total score into a chance. A total of −2.79 gives 5.8% positive."></svg><figcaption>This curve turns the total into a chance. It is the “logistic” in the name.</figcaption></figure>
+    </div>
+    <div>
+      <p class="now" id="now"></p>
+      <div class="ladder" id="ladder"></div>
+      <button type="button" class="again" id="sum-again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><span>Play again</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="bert night" id="bert">
+  <h2>DistilBERT</h2>
+  <p class="claim">It weighs words together.</p>
+  <p>Adding up single words has one weakness: it mostly ignores order. Swap two words and the meaning flips, but the bag of words stays almost the same.</p>
+  <div class="swap" id="swap">
+    
+    <article>
+      <p class="quote">“I expected to hate it, but I loved every minute.”</p>
+      <dl>
+        <div class="pos"><dt>Logistic Regression</dt><dd>71.5% positive</dd></div>
+        <div class="pos"><dt>DistilBERT</dt><dd>99.7% positive</dd></div>
+      </dl>
+    </article>
+    
+    <article>
+      <p class="quote">“I expected to love it, but I hated every minute.”</p>
+      <dl>
+        <div class="pos"><dt>Logistic Regression</dt><dd>58.9% positive<em>Wrong</em></dd></div>
+        <div class="neg"><dt>DistilBERT</dt><dd>97.7% negative</dd></div>
+      </dl>
+    </article>
+    
+  </div>
+  <div class="attention">
+    <div>
+      <h3>Every word looks at the others</h3>
+      <p>DistilBERT has 6 layers. In each one, every word looks at every other word and updates its meaning. Choose a word to see where it looks. Thicker lines mean stronger attention.</p>
+      <label for="layer">Layer <output id="layer-out">3</output> of 6</label>
+      <input type="range" id="layer" min="1" max="6" value="3">
+      <button type="button" class="again" id="look-again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><span>Read word by word</span></button>
+    </div>
+    <div id="arcs"></div>
+  </div>
+  <div class="training">
+    <figure>
+      <svg id="loss" viewBox="0 0 600 220" role="img" aria-label="Training error falls from 0.59 to about 0.17 over 5,000 steps"></svg>
+      <figcaption>Training error falls as it reads the reviews twice</figcaption>
+    </figure>
+    <div>
+      <h3>How we trained it</h3>
+      <p>DistilBERT already knew English. We trained it further on our 40,000 reviews, which is called fine-tuning. It adjusted 67 million numbers in 9.1 minutes on a graphics card.</p>
+      <p class="note">2 rounds, batches of 16, learning rate 0.00002, first 256 word pieces of each review.</p>
+    </div>
+  </div>
+</section>
+
+<section class="compare" id="compare">
+  <h2>Comparison</h2>
+  <p class="claim">DistilBERT makes 197 fewer mistakes.</p>
+  <p>Both models judged the same 10,000 test reviews. Here we weigh only their mistakes, so the lighter side wins.</p>
+  <div class="scale" id="error-scale"></div>
+  <table>
+    <caption>Test results</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
+    <tbody>
+    
+      <tr><th scope="row">Logistic Regression</th><td>90.47%</td><td>89.6%</td><td>91.6%</td><td>90.6%</td></tr>
+    
+      <tr><th scope="row">DistilBERT</th><td>92.44%</td><td>92.7%</td><td>92.2%</td><td>92.4%</td></tr>
+    
+    </tbody>
+  </table>
+  <p class="note">Precision, recall and F1 are for positive reviews. Results for negative reviews are almost the same.</p>
+  
+  <h3>Where do they differ?</h3>
+  <div class="split" id="split" role="img" aria-label="Both right 8645, only DistilBERT right 599, only Logistic Regression right 402, both wrong 354">
+    <div style="flex-grow:8645" class="s1"></div><div style="flex-grow:599" class="s2"></div><div style="flex-grow:402" class="s3"></div><div style="flex-grow:354" class="s4"></div>
+  </div>
+  <ul class="key">
+    <li class="s1"><b>8,645</b> both right</li><li class="s2"><b>599</b> only DistilBERT right</li><li class="s3"><b>402</b> only Logistic Regression right</li><li class="s4"><b>354</b> both wrong</li>
+  </ul>
+</section>
+
+<section class="reasons sky" id="reasons">
+  <h2>LIME and SHAP</h2>
+  <p class="claim">Two ways to ask “why?”</p>
+  <div class="methods">
+    <div>
+      <h3>LIME hides words and asks again</h3>
+      <p>It removes random words many times and watches how the answer moves. If the answer changes when “terrible” is hidden, then “terrible” mattered.</p>
+      <ol class="trials" id="trials"></ol>
+      <button type="button" class="again" id="lime-again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><span>Play again</span></button>
+    </div>
+    <div>
+      <h3>SHAP shares the result fairly</h3>
+      <p>It treats words like players in a team. Each word gets a fair share of the final score, based on what it adds next to the other words.</p>
+      <div class="shares" id="shares"></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="proof">
+  <h2>Testing the reasons</h2>
+  <p class="claim">Are they true? We checked.</p>
+  <p>We removed the five words each method called most important and asked the model again. If those words really mattered, its confidence must fall. Five random words are our control.</p>
+  <div class="falls" id="falls">
+    
+    <div>
+      <h3>Logistic Regression</h3>
+      
+      <div class="fall lime"><span>LIME</span><i style="--w:0.6024999999999999;--i:0"></i><b>−24.1 points</b></div>
+      
+      <div class="fall shap"><span>SHAP</span><i style="--w:0.4975;--i:1"></i><b>−19.9 points</b></div>
+      
+      <div class="fall random"><span>Random words</span><i style="--w:0.017499999999999998;--i:2"></i><b>−0.7 points</b></div>
+      
+    </div>
+    
+    <div>
+      <h3>DistilBERT</h3>
+      
+      <div class="fall lime"><span>LIME</span><i style="--w:0.995;--i:0"></i><b>−39.8 points</b></div>
+      
+      <div class="fall shap"><span>SHAP</span><i style="--w:0.5575;--i:1"></i><b>−22.3 points</b></div>
+      
+      <div class="fall random"><span>Random words</span><i style="--w:0.01;--i:2"></i><b>−0.4 points</b></div>
+      
+    </div>
+    
+  </div>
+  <div class="agree">
+    <p>Random words change almost nothing. The words LIME and SHAP pick change a lot, so the reasons hold up.</p>
+    <p>The two methods do not always choose the same words. Their top five overlap by <strong>53%</strong> for Logistic Regression but only <strong>28%</strong> for DistilBERT. The better model is also the harder one to explain.</p>
+  </div>
+  <p class="note">Averages over 20 test reviews. Overlap is the Jaccard score: shared words divided by all words chosen.</p>
+</section>
+
+<section class="try night" id="try">
+  <h2>Try it</h2>
+  <p class="claim">Put a review on the scale.</p>
+  
+  <p>This online copy can weigh four ready reviews. To weigh your own words, <a href="https://github.com/Bilalkhan-cel/NLP-Semester-Project#run-the-app">run the app on your computer</a>.</p>
+  <div class="picks" id="picks" role="group" aria-label="Ready reviews"></div>
+  
+  <p id="status" role="status"></p>
+  <div id="results"></div>
+</section>
+
+<section class="limits" id="limits">
+  <h2>Limits</h2>
+  <p class="claim">What it cannot do yet.</p>
+  <ul>
+    <li><strong>“Nothing about this film disappointed me.”</strong> This is praise, but both models call it negative. Words like “nothing” and “disappointed” are too heavy.</li>
+    <li>DistilBERT reads only the first 256 word pieces, so the end of a long review is not seen.</li>
+    <li>We tested the reasons on 20 reviews, because each explanation takes many model runs. More reviews would make this stronger.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Built with Python, scikit-learn, PyTorch, Hugging Face Transformers, LIME, SHAP and Flask. Fifth semester NLP project.</p>
+  <a href="https://github.com/Bilalkhan-cel/NLP-Semester-Project">Code on GitHub</a>
+</footer>
+</body>
+</html>
